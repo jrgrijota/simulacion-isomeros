@@ -37,11 +37,11 @@ function tipoPar() {
   if (famDe(a) !== famDe(b)) return ['no', ''];
   const p = PAR[a + '|' + b] || PAR[b + '|' + a]; if (p) return p;
   if (A.fn !== B.fn) {
-    if ([A.fn, B.fn].sort().join() === 'alqueno,ciclo') return ['cadena', 'Los mismos átomos, unidos de otra forma: una <b>cadena abierta</b> con un doble enlace frente a un <b>anillo</b> con todos los enlaces sencillos. Algunos libros la llaman también isomería de función (alqueno y cicloalcano).', 'Isomería estructural · abierta y cerrada'];
+    if ([A.fn, B.fn].sort().join() === 'alqueno,ciclo') return ['cadena', 'Los mismos átomos, unidos de otra forma: una <b>cadena abierta</b> con un doble enlace frente a un <b>anillo</b> con todos los enlaces sencillos. Algunos libros la llaman también isomería de función (alqueno y cicloalcano).', 'Isomería plana · abierta y cerrada'];
     const x = FNX[[A.fn, B.fn].sort().join('|')];
     return ['funcion', `Los mismos átomos forman <b>grupos funcionales distintos</b>: ${A.fg} y ${B.fg}.${x ? ' ' + x : ''}`];
   }
-  if (A.sub && B.sub && A.sub !== B.sub) return ['estruct', `El mismo grupo funcional, repartido de otra forma: <b>${A.sub}</b> frente a <b>${B.sub}</b>. Los libros no coinciden en el apellido (de posición, de función o «metámeros»); lo seguro es que es isomería estructural.`];
+  if (A.sub && B.sub && A.sub !== B.sub) return ['estruct', `El mismo grupo funcional, repartido de otra forma: <b>${A.sub}</b> frente a <b>${B.sub}</b>. Los libros no coinciden en el apellido (de posición, de función o «metámeros»); lo seguro es que es isomería plana o estructural.`];
   if (A.esq !== B.esq) return ['cadena', `Los mismos átomos, unidos de otra forma: ${A.cad} frente a ${B.cad}. Cambia el <b>esqueleto de carbonos</b>, y con él las propiedades.`];
   return ['posicion', `Mismo esqueleto y mismo grupo, <b>${A.grp}</b>, en distinto lugar: ${A.pos} en A y ${B.pos} en B.`];
 }

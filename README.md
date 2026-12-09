@@ -4,7 +4,7 @@ Visor de isomería para **Bachillerato**, de la gama de laboratorio de [simulaci
 Dos ventanas con las filas alineadas (modelo 3D, fórmula semidesarrollada, desarrollada y esquemática) y una
 columna central que dice, fila a fila, si esa representación es igual o distinta en los dos compuestos.
 
-- 15 fórmulas moleculares y 46 moléculas: isómeros de cadena, de posición y de función, cis-trans y enantiómeros.
+- 20 fórmulas moleculares y 62 moléculas: isómeros de cadena, de posición y de función, cis-trans y enantiómeros.
 - Modelos 3D en lienzo 2D (sin WebGL), con la geometría calculada: RDKit, ETKDG + MMFF94, conformación de menor energía.
 - «Girar el enlace», «Superponer B sobre A», «Resaltar la diferencia», «Ver toda la familia» y fórmulas ampliables.
 - Modo «¿Son isómeros?»: 12 parejas para decidir qué relación hay entre ellas, sin puntos.

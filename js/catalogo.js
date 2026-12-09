@@ -91,17 +91,54 @@ const INFO = {
   fum:  { chip:'(E) · ácido fumárico', nom:'ácido (E)-butenodioico', com:'fumárico · trans', semi:['HO',0,'O',2,'C',1,'–','CH',3,'=','CH',4,'–','C',5,'O',6,'OH',7], foco:[1,5],
     fn:'acido', p:{ f:'287 °C', s:'≈ 6 g/L', q:'no lo forma' } },
   /* CHBrClF */
-  bcfS: { chip:'(S)', nom:'(S)-bromoclorofluorometano', semi:['C',1,'H',1,'Br',3,'Cl',2,'F',0], foco:[1], p:{ eb:'36 °C', d:'1,98 g/cm³', lp:'derecha (+)' } },
-  bcfR: { chip:'(R)', nom:'(R)-bromoclorofluorometano', semi:['C',1,'H',1,'Br',3,'Cl',2,'F',0], foco:[1], p:{ eb:'36 °C', d:'1,98 g/cm³', lp:'izquierda (−)' } },
+  bcfS: { chip:'(S)', nom:'(S)-bromoclorofluorometano', semi:['C',1,'H',1,'Br',3,'Cl',2,'F',0], foco:[1], p:{ eb:'36 °C', d:'1,98 g/cm³', lp:'dextrógira (+)' } },
+  bcfR: { chip:'(R)', nom:'(R)-bromoclorofluorometano', semi:['C',1,'H',1,'Br',3,'Cl',2,'F',0], foco:[1], p:{ eb:'36 °C', d:'1,98 g/cm³', lp:'levógira (−)' } },
   /* C3H6O3 */
-  lacS: { chip:'(S)', nom:'ácido (S)-2-hidroxipropanoico', com:'(S)-láctico', semi:['CH3',0,'–','CH',1,'OH',2,'–','C',3,'O',4,'OH',5], foco:[1], p:{ f:'53 °C', d:'1,21 g/cm³', lp:'derecha (+)' } },
-  lacR: { chip:'(R)', nom:'ácido (R)-2-hidroxipropanoico', com:'(R)-láctico', semi:['CH3',0,'–','CH',1,'OH',2,'–','C',3,'O',4,'OH',5], foco:[1], p:{ f:'53 °C', d:'1,21 g/cm³', lp:'izquierda (−)' } },
+  lacS: { chip:'(S)', nom:'ácido (S)-2-hidroxipropanoico', com:'(S)-láctico', semi:['CH3',0,'–','CH',1,'OH',2,'–','C',3,'O',4,'OH',5], foco:[1], fn:'hidroxiacido', esq:'l', grp:'–OH', pos:'en el <b>C2</b>', p:{ f:'53 °C', d:'1,21 g/cm³', lp:'dextrógira (+)' } },
+  lacR: { chip:'(R)', nom:'ácido (R)-2-hidroxipropanoico', com:'(R)-láctico', semi:['CH3',0,'–','CH',1,'OH',2,'–','C',3,'O',4,'OH',5], foco:[1], fn:'hidroxiacido', esq:'l', grp:'–OH', pos:'en el <b>C2</b>', p:{ f:'53 °C', d:'1,21 g/cm³', lp:'levógira (−)' } },
   /* C3H7NO2 */
-  alaS: { chip:'(S) · L-alanina', nom:'ácido (S)-2-aminopropanoico', com:'L-alanina', semi:['CH3',0,'–','CH',1,'(NH2)',2,'–','C',3,'O',4,'OH',5], foco:[1], p:{ de:'≈ 300 °C', s:'≈ 165 g/L', lp:'derecha (+)' } },
-  alaR: { chip:'(R) · D-alanina', nom:'ácido (R)-2-aminopropanoico', com:'D-alanina', semi:['CH3',0,'–','CH',1,'(NH2)',2,'–','C',3,'O',4,'OH',5], foco:[1], p:{ de:'≈ 300 °C', s:'≈ 165 g/L', lp:'izquierda (−)' } },
+  alaS: { chip:'(S) · L-alanina', nom:'ácido (S)-2-aminopropanoico', com:'L-alanina', semi:['CH3',0,'–','CH',1,'(NH2)',2,'–','C',3,'O',4,'OH',5], foco:[1], p:{ de:'≈ 300 °C', s:'≈ 165 g/L', lp:'dextrógira (+)' } },
+  alaR: { chip:'(R) · D-alanina', nom:'ácido (R)-2-aminopropanoico', com:'D-alanina', semi:['CH3',0,'–','CH',1,'(NH2)',2,'–','C',3,'O',4,'OH',5], foco:[1], p:{ de:'≈ 300 °C', s:'≈ 165 g/L', lp:'levógira (−)' } },
+  hpa3: { chip:'3-hidroxi', nom:'ácido 3-hidroxipropanoico', com:'no es quiral', semi:['HO',0,'CH2',1,'–','CH2',2,'–','C',3,'O',4,'OH',5], foco:[0],
+    fn:'hidroxiacido', esq:'l', grp:'–OH', pos:'en el <b>C3</b>', p:{ lp:'no la gira' } },
+  /* C2H6O */
+  etol: { chip:'etanol', nom:'etanol', com:'alcohol', semi:['CH3',0,'–','CH2',1,'OH',2], foco:[2],
+    fn:'alcohol', fg:'un alcohol (–OH)', p:{ eb:'78 °C', f:'−114 °C', e:'líquido' } },
+  dme:  { chip:'metoximetano', nom:'metoximetano', com:'éter dimetílico', semi:['CH3',0,'–','O',1,'–','CH3',2], foco:[1],
+    fn:'eter', fg:'un éter (–O–)', p:{ eb:'−24 °C', f:'−141 °C', e:'gas' } },
+  /* C5H10O */
+  p2ona:{ chip:'pentan-2-ona', nom:'pentan-2-ona', com:'cetona', semi:['CH3',0,'–','CH2',1,'–','CH2',2,'–','C',3,'O',5,'–','CH3',4], foco:[3,5],
+    fn:'cetona', fg:'una cetona (–CO–, en medio)', esq:'l', grp:'el C=O', pos:'en el <b>C2</b>', p:{ eb:'102 °C', f:'−78 °C', e:'líquido' } },
+  p3ona:{ chip:'pentan-3-ona', nom:'pentan-3-ona', com:'cetona', semi:['CH3',0,'–','CH2',1,'–','C',2,'O',3,'–','CH2',4,'–','CH3',5], foco:[2,3],
+    fn:'cetona', fg:'una cetona (–CO–, en medio)', esq:'l', grp:'el C=O', pos:'en el <b>C3</b>', p:{ eb:'102 °C', f:'−39 °C', e:'líquido' } },
+  pnal: { chip:'pentanal', nom:'pentanal', com:'aldehído', semi:['CH3',0,'–','CH2',1,'–','CH2',2,'–','CH2',3,'–','CH',4,'O',5], foco:[4,5],
+    fn:'aldehido', fg:'un aldehído (–CHO, en el extremo)', p:{ eb:'103 °C', f:'−92 °C', e:'líquido' } },
+  /* C6H6O2 */
+  odf:  { chip:'1,2- · orto', nom:'benceno-1,2-diol', com:'o-difenol', foco:[0,7],
+    fn:'fenol', esq:'x', grp:'los dos –OH', pos:'en carbonos <b>vecinos</b> (1,2)', p:{ f:'105 °C', eb:'245 °C' } },
+  mdf:  { chip:'1,3- · meta', nom:'benceno-1,3-diol', com:'m-difenol', foco:[0,6],
+    fn:'fenol', esq:'x', grp:'los dos –OH', pos:'con <b>un carbono en medio</b> (1,3)', p:{ f:'110 °C', eb:'277 °C' } },
+  pdf:  { chip:'1,4- · para', nom:'benceno-1,4-diol', com:'p-difenol', foco:[0,5],
+    fn:'fenol', esq:'x', grp:'los dos –OH', pos:'en carbonos <b>opuestos</b> (1,4)', p:{ f:'172 °C', eb:'287 °C' } },
+  /* C5H10 */
+  p1e:  { chip:'pent-1-eno', nom:'pent-1-eno', com:'alqueno', semi:['CH2',0,'=','CH',1,'–','CH2',2,'–','CH2',3,'–','CH3',4], foco:[0,1],
+    fn:'alqueno', esq:'l', cad:'una <b>cadena lineal</b>', p:{ eb:'30 °C', e:'líquido' } },
+  cpe:  { chip:'ciclopentano', nom:'ciclopentano', com:'cicloalcano', foco:[],
+    fn:'ciclo', esq:'c5', cad:'un <b>anillo de 5 C</b>', p:{ eb:'49 °C', e:'líquido' } },
+  mcb:  { chip:'metilciclobutano', nom:'metilciclobutano', com:'cicloalcano', foco:[0],
+    fn:'ciclo', esq:'c4', cad:'un <b>anillo de 4 C</b> con un metilo', p:{ eb:'36 °C', e:'líquido' } },
+  /* C5H12O */
+  pe1ol:{ chip:'pentan-1-ol', nom:'pentan-1-ol', com:'alcohol', semi:['CH3',0,'–','CH2',1,'–','CH2',2,'–','CH2',3,'–','CH2',4,'OH',5], foco:[5],
+    fn:'alcohol', fg:'un alcohol (–OH)', esq:'l', grp:'–OH', pos:'en el <b>C1</b>', p:{ eb:'138 °C', e:'líquido' } },
+  pe2ol:{ chip:'pentan-2-ol', nom:'pentan-2-ol', com:'alcohol', semi:['CH3',0,'–','CH2',1,'–','CH2',2,'–','CH',3,'OH',5,'–','CH3',4], foco:[5],
+    fn:'alcohol', fg:'un alcohol (–OH)', esq:'l', grp:'–OH', pos:'en el <b>C2</b>', p:{ eb:'119 °C', e:'líquido' } },
+  pe3ol:{ chip:'pentan-3-ol', nom:'pentan-3-ol', com:'alcohol', semi:['CH3',0,'–','CH2',1,'–','CH',2,'OH',3,'–','CH2',4,'–','CH3',5], foco:[3],
+    fn:'alcohol', fg:'un alcohol (–OH)', esq:'l', grp:'–OH', pos:'en el <b>C3</b>', p:{ eb:'116 °C', e:'líquido' } },
+  epr:  { chip:'1-etoxipropano', nom:'1-etoxipropano', com:'éter', semi:['CH3',0,'–','CH2',1,'–','O',2,'–','CH2',3,'–','CH2',4,'–','CH3',5], foco:[2],
+    fn:'eter', fg:'un éter (–O–)', p:{ eb:'63 °C', e:'líquido' } },
   /* C10H14O */
-  carR: { chip:'(R) · hierbabuena', nom:'(R)-carvona', com:'aroma de la hierbabuena', foco:[4], p:{ eb:'231 °C', d:'0,96 g/cm³', lp:'izquierda (−)', ol:'hierbabuena' } },
-  carS: { chip:'(S) · alcaravea', nom:'(S)-carvona', com:'aroma de la alcaravea', foco:[4], p:{ eb:'231 °C', d:'0,96 g/cm³', lp:'derecha (+)', ol:'alcaravea' } }
+  carR: { chip:'(R) · hierbabuena', nom:'(R)-carvona', com:'aroma de la hierbabuena', foco:[4], p:{ eb:'231 °C', d:'0,96 g/cm³', lp:'levógira (−)', ol:'hierbabuena' } },
+  carS: { chip:'(S) · alcaravea', nom:'(S)-carvona', com:'aroma de la alcaravea', foco:[4], p:{ eb:'231 °C', d:'0,96 g/cm³', lp:'dextrógira (+)', ol:'alcaravea' } }
 };
 
 const FILAS = { eb:'Ebullición', f:'Fusión', e:'Estado a 20 °C', mu:'Momento dipolar', d:'Densidad', lp:'Luz polarizada', s:'Solubilidad en agua', q:'Al calentar', ta:'Tipo de amina', de:'Se descompone a', ol:'Olor' };
@@ -133,23 +170,33 @@ const FAM = [
     guia:'<b>Ácidos maleico y fumárico.</b> Mismos enlaces y 150 °C de diferencia al fundir.' },
   { id:'CHBrClF', lab:'CHBrClF', M:'147,4', gr:'optica', mols:['bcfS','bcfR'], def:['bcfS','bcfR'], filas:['eb','d','lp'], h:H_CUNAS,
     guia:'<b>La molécula quiral más sencilla.</b> Un carbono con cuatro sustituyentes distintos.' },
-  { id:'C3H6O3', lab:'C3H6O3', corto:'ác. láctico', M:'90,1', gr:'optica', mols:['lacS','lacR'], def:['lacS','lacR'], filas:['f','d','lp'], h:H_CUNAS,
-    guia:'<b>Ácido láctico.</b> Sus dos formas son imágenes en el espejo. El músculo solo fabrica la (S).' },
+  { id:'C3H6O3', lab:'C3H6O3', corto:'ác. láctico', M:'90,1', gr:'optica', mols:['lacS','lacR','hpa3'], def:['lacS','lacR'], filas:['f','d','lp'], h:H_CUNAS,
+    guia:'<b>Ácido láctico.</b> Dos imágenes en el espejo. Con el –OH en el C3 ya no hay carbono asimétrico.' },
   { id:'C3H7NO2', lab:'C3H7NO2', corto:'alanina', M:'89,1', gr:'optica', mols:['alaS','alaR'], def:['alaS','alaR'], filas:['de','s','lp'], h:H_CUNAS,
     guia:'<b>Alanina.</b> Las proteínas de los seres vivos solo usan la forma L, que es la (S).' },
   { id:'C10H14O', lab:'C10H14O', corto:'carvona', M:'150,2', gr:'optica', mols:['carR','carS'], def:['carR','carS'], filas:['eb','d','lp','ol'], h:[176, 132, 140, 92],
-    guia:'<b>Carvona.</b> La nariz las distingue: una huele a hierbabuena y su imagen en el espejo, a alcaravea.' }
+    guia:'<b>Carvona.</b> La nariz las distingue: una huele a hierbabuena y su imagen en el espejo, a alcaravea.' },
+  { id:'C2H6O', lab:'C2H6O', M:'46,1', gr:'funcion', mols:['etol','dme'], def:['etol','dme'], filas:['eb','f','e'],
+    guia:'<b>2 isómeros.</b> El ejemplo clásico: un alcohol líquido y un éter que es un gas.' },
+  { id:'C5H10O', lab:'C5H10O', M:'86,1', gr:'posicion', mols:['p2ona','p3ona','pnal'], def:['p2ona','p3ona'], filas:['eb','f','e'],
+    guia:'<b>3 de sus isómeros.</b> Dos cetonas con el C=O en distinto carbono y un aldehído.' },
+  { id:'C6H6O2', lab:'C6H6O2', corto:'difenoles', M:'110,1', gr:'posicion', mols:['odf','mdf','pdf'], def:['odf','pdf'], filas:['f','eb'], h:H_ANILLO,
+    guia:'<b>Los tres difenoles.</b> Mismo anillo y dos –OH en posición orto, meta o para.' },
+  { id:'C5H10', lab:'C5H10', M:'70,1', gr:'cadena', mols:['cpe','mcb','p1e'], def:['cpe','mcb'], filas:['eb','e'], h:H_ANILLO,
+    guia:'<b>3 de sus isómeros.</b> También hay isómeros de cadena en los anillos: de 5 C o de 4 C con un metilo.' },
+  { id:'C5H12O', lab:'C5H12O', M:'88,1', gr:'posicion', mols:['pe1ol','pe2ol','pe3ol','epr'], def:['pe2ol','pe3ol'], filas:['eb','e'],
+    guia:'<b>4 de sus isómeros.</b> El –OH en el C1, el C2 o el C3, y un éter como isómero de función.' }
 ];
 const GRUPOS = [
-  ['Isomería estructural', [['cadena', 'De cadena'], ['posicion', 'De posición'], ['funcion', 'De función']]],
-  ['Isomería espacial', [['cistrans', 'Cis-trans (geométrica)'], ['optica', 'Enantiómeros (óptica)']]]
+  ['Isomería plana o estructural', [['cadena', 'De cadena'], ['posicion', 'De posición'], ['funcion', 'De función']]],
+  ['Isomería espacial o estereoisomería', [['cistrans', 'Cis-trans (geométrica)'], ['optica', 'Enantiómeros (óptica)']]]
 ];
 
 const TIPO = {
-  cadena:  { t:'Isómeros de cadena', chip:'Isomería estructural', b:[1,1,1,1], n:['distinta','distinta','distinta','distinta'], r:'estruct' },
-  posicion:{ t:'Isómeros de posición', chip:'Isomería estructural', b:[1,1,1,1], n:['distinta','distinta','distinta','distinta'], r:'estruct' },
-  funcion: { t:'Isómeros de función', chip:'Isomería estructural', b:[1,1,1,1], n:['distinta','distinta','distinta','distinta'], r:'estruct' },
-  estruct: { t:'Isómeros estructurales', chip:'Isomería estructural', b:[1,1,1,1], n:['distinta','distinta','distinta','distinta'], r:'estruct' },
+  cadena:  { t:'Isómeros de cadena', chip:'Isomería plana o estructural', b:[1,1,1,1], n:['distinta','distinta','distinta','distinta'], r:'estruct' },
+  posicion:{ t:'Isómeros de posición', chip:'Isomería plana o estructural', b:[1,1,1,1], n:['distinta','distinta','distinta','distinta'], r:'estruct' },
+  funcion: { t:'Isómeros de función', chip:'Isomería plana o estructural', b:[1,1,1,1], n:['distinta','distinta','distinta','distinta'], r:'estruct' },
+  estruct: { t:'Isómeros estructurales', chip:'Isomería plana o estructural', b:[1,1,1,1], n:['distinta','distinta','distinta','distinta'], r:'estruct' },
   cistrans:{ t:'Isómeros cis-trans', chip:'Isomería espacial · geométrica', b:[1,0,1,1], n:['distinta','igual','distinta, con sus ángulos','distinta'], r:'cistrans' },
   optica:  { t:'Enantiómeros', chip:'Isomería espacial · óptica', b:[1,0,0,1], n:['imagen en el espejo','igual','igual','solo con cuñas'], r:'optica' },
   misma:   { t:'La misma molécula', chip:'No son isómeros', b:[0,0,0,0], n:['igual','igual','igual','igual'], r:'misma' },
@@ -161,8 +208,8 @@ const PAR = {
   'zb2e|eb2e':['cistrans','Los mismos enlaces, átomo a átomo. Solo cambia la <b>colocación en el espacio</b>: los dos –CH<sub>3</sub> al mismo lado del doble enlace (cis, Z) o en lados opuestos (trans, E). Como el doble enlace no gira, una no se convierte en la otra.'],
   'mal|fum':['cistrans','Los mismos enlaces, átomo a átomo. En el maleico (cis, Z) los dos –COOH quedan al <b>mismo lado</b> del doble enlace, tan cerca que al calentarlo pierden agua entre los dos; en el fumárico (trans, E) quedan en <b>lados opuestos</b>.'],
   'bcfS|bcfR':['optica','Mismos enlaces, distancias y ángulos. Cada una es la <b>imagen en el espejo</b> de la otra y no se superponen. El carbono lleva <b>cuatro sustituyentes distintos</b>.'],
-  'lacS|lacR':['optica','Mismos enlaces, distancias y ángulos. Cada una es la <b>imagen en el espejo</b> de la otra y no se superponen, como las dos manos. El carbono C* lleva <b>cuatro sustituyentes distintos</b>.'],
-  'alaS|alaR':['optica','Mismos enlaces, distancias y ángulos. Cada una es la <b>imagen en el espejo</b> de la otra y no se superponen. El carbono C* lleva <b>cuatro sustituyentes distintos</b>.'],
+  'lacS|lacR':['optica','Mismos enlaces, distancias y ángulos. Cada una es la <b>imagen en el espejo</b> de la otra y no se superponen, como las dos manos. El carbono asimétrico, C*, lleva <b>cuatro sustituyentes distintos</b>.'],
+  'alaS|alaR':['optica','Mismos enlaces, distancias y ángulos. Cada una es la <b>imagen en el espejo</b> de la otra. El carbono asimétrico, C*, lleva <b>cuatro sustituyentes distintos</b>.'],
   'carR|carS':['optica','Cada una es la <b>imagen en el espejo</b> de la otra. El C* del anillo lleva <b>cuatro sustituyentes distintos</b>. Los receptores del olfato, también quirales, las distinguen.']
 };
 // Frase añadida en los isómeros de función, según la pareja de grupos

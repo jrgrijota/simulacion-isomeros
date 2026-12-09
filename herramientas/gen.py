@@ -19,9 +19,14 @@ FAM = [
  ('C2H2Cl2',dict(dce11='C=C(Cl)Cl', zdce='Cl/C=C\\Cl', edce='Cl/C=C/Cl')),
  ('C4H4O4', dict(mal='OC(=O)/C=C\\C(=O)O', fum='OC(=O)/C=C/C(=O)O')),
  ('CHBrClF',dict(bcfS='F[C@@H](Cl)Br')),
- ('C3H6O3', dict(lacS='C[C@H](O)C(=O)O')),
+ ('C3H6O3', dict(lacS='C[C@H](O)C(=O)O', hpa3='OCCC(=O)O')),
  ('C3H7NO2',dict(alaS='C[C@H](N)C(=O)O')),
  ('C10H14O',dict(carR='CC1=CC[C@H](CC1=O)C(C)=C')),
+ ('C2H6O',  dict(etol='CCO', dme='COC')),
+ ('C5H10O', dict(p2ona='CCCC(C)=O', p3ona='CCC(=O)CC', pnal='CCCCC=O')),
+ ('C6H6O2', dict(odf='Oc1ccccc1O', mdf='Oc1cccc(O)c1', pdf='Oc1ccc(O)cc1')),
+ ('C5H10',  dict(p1e='C=CCCC', cpe='C1CCCC1', mcb='CC1CCC1')),
+ ('C5H12O', dict(pe1ol='CCCCCO', pe2ol='CCCC(C)O', pe3ol='CCC(O)CC', epr='CCOCCC')),
 ]
 # enantiómero = imagen especular exacta: (clave nueva, clave origen, átomos para alinear la superposición [C*, s1, s2])
 ESPEJO = [('bcfR','bcfS',[1,0,2]), ('lacR','lacS',[1,0,3]), ('alaR','alaS',[1,0,3]), ('carS','carR',[4,3,5,0,1,2,6,7])]
