@@ -255,7 +255,12 @@ function ventana(w) {
   if (sg && sg.scrollWidth > sg.parentElement.clientWidth - (movil() ? 30 : 38)) { const sel = document.createElement('select'); sel.className = 'sel'; sel.setAttribute('aria-label', TR('Isómero de la ventana {w}', { w }));
     sel.innerHTML = f.mols.map(x => `<option value="${x}" ${x === k ? 'selected' : ''}>${INFO[x].chip}</option>`).join(''); sel.onchange = () => pon(sel.value); sg.replaceWith(sel); }
   v.querySelectorAll('[data-m]').forEach(b => b.onclick = () => pon(b.dataset.m));
-  const stx = v.querySelector('.semi .stx'); if (stx) { let fs = movil() ? 13 : 22; const hw = stx.parentElement.clientWidth; while (stx.offsetWidth > hw && fs > (movil() ? 12 : 16)) { fs -= .5; stx.style.fontSize = fs + 'px'; } }
+  const stx = v.querySelector('.semi .stx'); if (stx) { let fs = movil() ? 13 : 22; const hw = stx.parentElement.clientWidth, et = v.querySelector('.semi .et');
+    // también se encoge si pisa el rótulo de la fila (en catalán, «Semidesenvolupada» es más largo)
+    const pisa = () => { const a = et.getBoundingClientRect(), b = stx.getBoundingClientRect(); return b.left < a.right + 4 && b.top < a.bottom; };
+    while ((stx.offsetWidth > hw || pisa()) && fs > (movil() ? 12 : 15)) { fs -= .5; stx.style.fontSize = fs + 'px'; }
+    if (pisa()) { const a = et.getBoundingClientRect(), b = stx.getBoundingClientRect(), r = stx.parentElement.getBoundingClientRect(), d = Math.min(a.right + 6 - b.left, r.right - 2 - b.right);   // si aún pisa, se corre a la derecha lo que quepa
+      if (d > 0) { stx.style.position = 'relative'; stx.style.left = d / (movil() ? 1 : (window.__esc || 1)) + 'px'; } } }
   v.querySelectorAll('[data-g]').forEach(e => { e.onpointerenter = () => resalta(w, +e.dataset.g); e.onpointerleave = () => resalta(w, null); });
   v.querySelectorAll('[data-amp]').forEach(b => b.onclick = () => ampliar(b.dataset.amp));
   const bg = v.querySelector('[data-gir]'); if (bg) bg.onclick = () => girar(w);
@@ -404,6 +409,7 @@ function ampliar(fila) { const D = $('#dlg-amp'), oc = enReto() && !resuelto(); 
 function tostada(t) { const e = $('#tostada'); e.textContent = t; e.hidden = false; clearTimeout(tostada.t); tostada.t = setTimeout(() => e.hidden = true, 3200); }
 function enlace() { const u = new URL(location.href.split('?')[0].split('#')[0]);
   if (enReto()) u.searchParams.set('modo', 'reto'); else { u.searchParams.set('f', FAM[S.fam].id); u.searchParams.set('a', S.a); u.searchParams.set('b', S.b); if (S.eje.A != null) u.searchParams.set('ea', S.eje.A); if (S.eje.B != null) u.searchParams.set('eb', S.eje.B); }
+  if (LANG !== 'es') u.searchParams.set('lang', LANG);
   if (S.modelo === 'compacto') u.searchParams.set('modelo', 'compacto'); if (S.foco && !enReto()) u.searchParams.set('dif', '1'); if (S.pol && !enReto()) u.searchParams.set('pol', '1'); if (S.sup && !enReto()) u.searchParams.set('sup', '1');
   const ok = () => tostada(TR('Enlace copiado: abre el visor tal como lo ves ahora')), no = () => tostada(u.href);
   try { navigator.clipboard.writeText(u.href).then(ok, no); } catch (e) { no(); } }
