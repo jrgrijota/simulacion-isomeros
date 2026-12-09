@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Isómeros — Visor de isomería</title>
+    <!-- Página pública de esta simulación: simulaciencia.es. Esta dirección (github.io) es la que carga la web dentro de un iframe; la canónica evita que los buscadores la indexen como página aparte. -->
+    <meta name="description" content="Visor de isomería para Bachillerato: compara dos isómeros fila a fila con su modelo 3D de geometría calculada y sus fórmulas semidesarrollada, desarrollada y esquemática. Isómeros de cadena, posición y función, cis-trans y enantiómeros.">
+    <link rel="canonical" id="canonical" href="https://simulaciencia.es/simulaciones/isomeros/">
+    <link rel="stylesheet" href="css/estilo.css?v=1">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <script src="js/estadisticas.js" data-sim="sim-isomeros"></script>
+</head>
+<body>
+<div id="esc">
+    <header class="cab">
+        <a class="marca" href="https://simulaciencia.es/" target="_blank" rel="noopener" title="Más simulaciones en simulaciencia.es">
+            <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="7" fill="#14212d"/><path d="M7 21L13 12L20 21L26 12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="12" r="3.6" fill="#e8503a"/><circle cx="7" cy="21" r="3.6" fill="#3b9bd6"/></svg>
+            <span><b>Isómeros</b><small>SimulaCiencia · Laboratorio</small></span>
+        </a>
+        <div class="seg" id="modo" role="group" aria-label="Modo">
+            <button type="button" data-modo="comparar" aria-pressed="true">Comparar</button>
+            <button type="button" data-modo="reto" aria-pressed="false">¿Son isómeros?</button>
+        </div>
+        <span class="sello-aqui" id="sello-aqui"></span>
+        <div class="der">
+            <button type="button" class="btn solo-ancho" id="b-enlace" title="Copia un enlace que abre el visor tal como está ahora">Enlace</button>
+            <button type="button" class="btn solo-ancho" id="b-proy">Modo proyección</button>
+            <button type="button" class="btn cuad" id="b-ayuda" aria-label="Ayuda">?</button>
+        </div>
+    </header>
+    <div class="barra" id="barra"></div>
+    <div class="menu" id="menu" hidden></div>
+    <main class="red">
+        <section class="pan ven" id="vA" aria-label="Ventana A"></section>
+        <div class="mid" id="mid"></div>
+        <section class="pan ven" id="vB" aria-label="Ventana B"></section>
+        <aside class="pan panelc"><div class="panel" id="panel" aria-live="polite"></div></aside>
+    </main>
+</div>
+
+<dialog id="dlg-ayuda" class="dlg">
+    <h2>Cómo se usa</h2>
+    <div class="dlg-c ayuda">
+        <p><b>Isómeros</b> son compuestos con la misma fórmula molecular y distinta estructura. Elige una fórmula molecular y un isómero en cada ventana: las filas están alineadas para comparar el <b>modelo 3D</b> y las fórmulas <b>semidesarrollada</b>, <b>desarrollada</b> y <b>esquemática</b>.</p>
+        <ul>
+            <li>La columna central dice, fila a fila, si esa representación es <b>igual (=)</b> o <b>distinta (≠)</b> en A y en B: así se ve qué fórmula hace falta para distinguir cada tipo de isómero.</li>
+            <li><b>Arrastra</b> un modelo para girarlo (o usa las flechas del teclado). Con ⇄ giran los dos a la vez.</li>
+            <li>Pasa por un átomo o un grupo y se resalta en las cuatro representaciones.</li>
+            <li><b>Girar el enlace</b>: un enlace sencillo gira con facilidad y la molécula sigue siendo la misma; un doble enlace no gira. El enlace que va a girar se ve en violeta; para elegir otro, tócalo en el modelo o pulsa ↻.</li>
+            <li><b>Superponer B sobre A</b> coloca B en transparente encima de A: si no coinciden átomo a átomo, son compuestos distintos.</li>
+            <li><b>Ver toda la familia</b> muestra juntos todos los isómeros de esa fórmula. Con ⤢ se amplía cualquier fórmula.</li>
+            <li><b>¿Son isómeros?</b> propone 12 parejas para decidir qué relación hay entre ellas. No hay puntos.</li>
+            <li><b>Enlace</b> copia una dirección que abre el visor tal como está, para dejárselo preparado a la clase.</li>
+        </ul>
+        <p class="fino">Los modelos 3D no son dibujos: su geometría está calculada (campo de fuerzas MMFF94, con RDKit) y muestra la conformación más estable de la molécula aislada. Las moléculas reales vibran y giran sus enlaces sencillos continuamente. Los dobles enlaces del benceno se dibujan alternos, aunque sus seis enlaces son iguales. Propiedades: valores de tablas, redondeados.</p>
+    </div>
+    <form method="dialog"><button class="btn pri">Cerrar</button></form>
+</dialog>
+<dialog id="dlg-gal" class="dlg ancho">
+    <h2 id="gal-tit"></h2>
+    <div class="dlg-c gal" id="gal-c"></div>
+    <form method="dialog"><button class="btn pri">Cerrar</button></form>
+</dialog>
+<dialog id="dlg-amp" class="dlg ancho">
+    <h2 id="amp-tit"></h2>
+    <div class="dlg-c amp-c" id="amp-c"></div>
+    <form method="dialog"><button class="btn pri">Cerrar</button></form>
+</dialog>
+<div class="tostada" id="tostada" role="status" aria-live="polite" hidden></div>
+
+<script src="js/datos.js?v=1"></script>
+<script src="js/catalogo.js?v=1"></script>
+<script src="js/formulas.js?v=1"></script>
+<script src="js/app.js?v=1"></script>
+<script src="js/sello.js" data-contenedor="#sello-aqui" data-esquina="tl"></script>
+</body>
+</html>
