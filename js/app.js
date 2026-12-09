@@ -108,14 +108,14 @@ function esferas(Wp, Hp, at) {
       const R = Math.min(255, c[0] * k + 235 * sp * .55), G = Math.min(255, c[1] * k + 235 * sp * .55), B = Math.min(255, c[2] * k + 235 * sp * .55);
       if (cov >= 1) { d[o] = R; d[o + 1] = G; d[o + 2] = B; d[o + 3] = 255; zb[i] = zz; }
       else { const pa = d[o + 3] / 255, na = cov + pa * (1 - cov); d[o] = (R * cov + d[o] * pa * (1 - cov)) / na; d[o + 1] = (G * cov + d[o + 1] * pa * (1 - cov)) / na; d[o + 2] = (B * cov + d[o + 2] * pa * (1 - cov)) / na; d[o + 3] = na * 255; if (cov > .5) zb[i] = zz; } } });
-  g.putImageData(im, 0, 0); return cvs;
+  g.putImageData(im, 0, 0); cvs.zb = zb; return cvs;
 }
 /* capas: [{k, P (ya girados), alfa, base}], o: {modelo, rmax, hi, foco, eje, pk} */
 function pinta3D(cv, capas, o) {
   const dpr = Math.max(o.modelo === 'bolas' ? 1 : 2, Math.min(2.5, (devicePixelRatio || 1) * (window.__esc || 1))), W = cv.clientWidth, H = cv.clientHeight; if (!W || !H) return;
   if (cv.width !== Math.round(W*dpr) || cv.height !== Math.round(H*dpr)) { cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr); }
   const g = cv.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H);
-  const bolas = o.modelo === 'bolas', rad = bolas ? RB : RV, s = (Math.min(H, W * .78)/2 - 8) / (o.rmax + (bolas ? .55 : 1.2)), D = 18;
+  const bolas = o.modelo === 'bolas', rad = bolas ? RB : RV, s = (Math.min(H * .54, W * .5) - 8) / (o.rmax + (bolas ? .55 : 1.2)), D = 18;
   const pr = p => { const f = D/(D-p[2]); return [W/2 + s*p[0]*f, H/2 - s*p[1]*f, f]; };
   const it = [], pk = [], P0 = capas[0].P, m0 = MOL[capas[0].k];
   capas.forEach((c, ci) => { const m = MOL[c.k], P = c.P;
@@ -126,14 +126,16 @@ function pinta3D(cv, capas, o) {
       it.push({ z:P[i][2] + d[2]/4, t:'b', p1:[0,1,2].map(n => P[i][n]+u[n]*r), p2:[0,1,2].map(n => P[i][n]+d[n]/2), o:od, alfa:c.alfa,
         eje: ci === 0 && o.eje && ((a === o.eje.a && b === o.eje.b) || (a === o.eje.b && b === o.eje.a)) }); }); });
   });
-  if (!bolas) capas.forEach(c => { const m = MOL[c.k], img = esferas(cv.width, cv.height, m.el.map((e, i) => { const [x, y, f] = pr(c.P[i]); return [x * dpr, y * dpr, s * c.P[i][2] * dpr, s * rad[e] * f * dpr, RGBC[e]]; }));
-    g.save(); g.setTransform(1,0,0,1,0,0); g.globalAlpha = c.alfa; g.drawImage(img, 0, 0); g.restore(); });
+  let zb0 = null;
+  if (!bolas) capas.forEach((c, ci) => { const m = MOL[c.k], img = esferas(cv.width, cv.height, m.el.map((e, i) => { const [x, y, f] = pr(c.P[i]); return [x * dpr, y * dpr, s * c.P[i][2] * dpr, s * rad[e] * f * dpr, RGBC[e]]; }));
+    g.save(); g.setTransform(1,0,0,1,0,0); g.globalAlpha = c.alfa; g.drawImage(img, 0, 0); g.restore(); if (!ci) zb0 = img.zb; });
+  const tapado = (px, py, z, r) => { if (!zb0) return false; const i = Math.round(py * dpr) * cv.width + Math.round(px * dpr); return zb0[i] > (s * z + r) * dpr + 2; };
   it.sort((a,b) => a.z - b.z);
   const zs = it.map(x => x.z), z0 = Math.min(...zs), z1 = Math.max(...zs);
   it.forEach(x => { g.globalAlpha = x.alfa;
     if (x.t === 'b') { const [x1,y1] = pr(x.p1), [x2,y2,f] = pr(x.p2), L = Math.hypot(x2-x1,y2-y1) || 1, nx = -(y2-y1)/L, ny = (x2-x1)/L, wd = s*.15*f;
       const tr = (off, col, lw) => { g.strokeStyle = col; g.lineWidth = lw; g.lineCap = 'butt'; g.beginPath(); g.moveTo(x1+nx*off, y1+ny*off); g.lineTo(x2+nx*off, y2+ny*off); g.stroke(); };
-      const col = x.eje ? '#ffc53d' : '#cfd8e0';
+      const col = x.eje ? '#c4a1ff' : '#cfd8e0';
       (x.o === 2 ? [-s*.13, s*.13] : [0]).forEach(off => { tr(off, '#0b141d', wd + 2.4); tr(off, col, wd); tr(off - wd*.22, 'rgba(255,255,255,.35)', wd*.25); });
     } else { const [px,py,f] = pr(x.P[x.i]), r = s*rad[x.e]*f, c = COL[x.e], gr = g.createRadialGradient(px - r*.35, py - r*.4, r*.08, px, py, r);
       if (bolas) { gr.addColorStop(0, c[0]); gr.addColorStop(.45, c[1]); gr.addColorStop(1, c[2]);
@@ -141,10 +143,13 @@ function pinta3D(cv, capas, o) {
         const nb = (z1 - x.z)/((z1 - z0) || 1) * .3; g.fillStyle = `rgba(8,16,24,${nb})`; g.beginPath(); g.arc(px,py,r,0,7); g.fill(); }
       if (x.ci === 0) { const gg = x.m.g[x.i]; pk.push([px,py,r,gg,x.z]);
         const anillo = col => { g.globalAlpha = 1; g.strokeStyle = col; g.lineWidth = 3; g.beginPath(); g.arc(px,py,r+2.5,0,7); g.stroke(); };
-        if (o.hi === gg) anillo('#35c8ff'); else if (o.foco && x.e !== 'H' && INFO[capas[0].k].foco.includes(gg)) anillo('#ffc53d');
-        if (o.foco && x.m.cq === x.i) { g.globalAlpha = 1; g.fillStyle = '#ffc53d'; g.font = `700 ${movil() ? 13 : 17}px system-ui`; g.fillText('C*', px + r + 5, py - r + 2); } }
+        const tp = tapado(px, py, x.z, r); if (tp) {} else if (o.hi === gg) anillo('#35c8ff'); else if (o.foco && x.e !== 'H' && INFO[capas[0].k].foco.includes(gg)) anillo('#ffc53d');
+        if (o.foco && x.m.cq === x.i && !tp) { g.globalAlpha = 1; g.fillStyle = '#ffc53d'; g.font = `700 ${movil() ? 13 : 17}px system-ui`; g.fillText('C*', px + r + 5, py - r + 2); } }
       else if (x.e !== 'H' || x.mal) { g.globalAlpha = 1; g.setLineDash([4,3]); g.strokeStyle = x.mal ? '#ff6b5a' : '#e8f1f7'; g.lineWidth = x.mal ? 2.6 : 1.4; g.beginPath(); g.arc(px,py,r+1.5,0,7); g.stroke(); g.setLineDash([]); } } });
-  g.globalAlpha = 1; if (o.pk) { cv._pk = pk; cv._bk = m0.b.map(([a,b]) => { const p = pr(P0[a]), q2 = pr(P0[b]); return [p[0], p[1], q2[0], q2[1], a, b]; }); }
+  g.globalAlpha = 1;
+  if (!bolas && o.eje) { const [x1,y1] = pr(P0[o.eje.a]), [x2,y2] = pr(P0[o.eje.b]); g.lineCap = 'round';   // en compacto no hay varillas: el enlace elegido se marca encima
+    [['#0b141d', 7], ['#c4a1ff', 3.5]].forEach(([c, lw]) => { g.strokeStyle = c; g.lineWidth = lw; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); }); g.lineCap = 'butt'; }
+  if (o.pk) { cv._pk = pk; cv._bk = m0.b.map(([a,b]) => { const p = pr(P0[a]), q2 = pr(P0[b]); return [p[0], p[1], q2[0], q2[1], a, b]; }); }
 }
 function capaSup() { // B colocada sobre A
   const sp = S.a === S.b ? MOL[S.b].p : (SUP[S.a + '|' + S.b] || MOL[S.b].p); return { k: S.b, P: sp.map(p => mv(R.A, p)), alfa: .5 }; }
@@ -152,7 +157,7 @@ function dibuja(w) {
   const cv = $('#c' + w); if (!cv) return; const k = w === 'A' ? S.a : S.b;
   const e = ejeSel(w), capas = [{ k, P: coords(k, S.base[w] + S.tors[w], e).map(p => mv(R[w], p)), alfa: 1 }];
   if (S.sup && w === 'A') capas.push(capaSup());
-  pinta3D(cv, capas, { modelo: S.modelo, rmax: radioMax(molsVista()), hi: S.hi[w], foco: S.foco && resuelto(), eje: S.ejeOn[w] ? e : null, pk: true });
+  pinta3D(cv, capas, { modelo: S.modelo, rmax: radioMax(molsVista()), hi: S.hi[w], foco: S.foco && resuelto(), eje: S.sup && w === 'A' ? null : e, pk: true });
 }
 function dibujaTodo() { dibuja('A'); dibuja('B'); }
 
@@ -173,9 +178,9 @@ function ventana(w) {
     <div class="nom">${oculto ? '<span class="inc">¿?</span>' : I.nom + (I.com ? `<small>${I.com}</small>` : '')}</div></div>
    <div class="fila v3"><span class="et">Modelo 3D</span><canvas id="c${w}" tabindex="0" role="img" aria-label="Modelo 3D${oculto ? '' : ' de ' + I.nom}. Arrastra o usa las flechas para girarlo."></canvas>
     <span class="geo">Geometría calculada · conformación más estable</span>
-    ${avs ? '' : `<span class="nota">Arrastra para girar${varios ? '<br>Toca un enlace para elegir' : ''}</span>`}
+    ${avs ? '' : `<span class="nota">Arrastra para girar${varios ? '<br>Toca el enlace a girar' : ''}</span>`}
     ${avs ? `<div class="aviso ${sup && avs[0][0] === 'S' ? 'bien' : ''}" role="status"><b>${avs[0]}</b><span>${avs[1]}</span></div>` : ''}
-    ${eje && !sup ? `<div class="girs">${varios ? `<button class="gir otro" data-otro="${w}" aria-label="Elegir otro enlace" title="Elegir otro enlace">↻</button>` : ''}<button class="gir" data-gir="${w}">Girar <span class="la">el enlace </span>${eje}</button></div>` : ''}</div>
+    ${eje && !sup ? `<div class="girs">${varios ? `<button class="gir otro" data-otro="${w}" aria-label="Elegir otro enlace" title="Elegir otro enlace">↻</button>` : ''}<button class="gir" data-gir="${w}" title="Gira el enlace marcado en el modelo"><i class="mk"></i>Girar <span class="la">el enlace </span>${eje}</button></div>` : ''}</div>
    <div class="fila semi"><span class="et">Semidesarrollada</span><div class="hueco" data-fila="semi"></div>${amp('semi')}</div>
    <div class="fila des"><span class="et">Desarrollada</span><div class="hueco" data-fila="des"></div>${amp('des')}</div>
    <div class="fila esq"><span class="et">Esquemática</span><div class="hueco" data-fila="esq"></div>${amp('esq')}</div>`;
@@ -195,22 +200,24 @@ function ventana(w) {
   const eligeEje = i => { animando[w] = 0; S.eje[w] = i; S.ejeOn[w] = 1; S.tors[w] = 0; delete S.aviso[w]; ventana(w); dibuja(w); };
   const bo = v.querySelector('[data-otro]'); if (bo) bo.onclick = () => { const L = ejes(k); eligeEje(((S.eje[w] == null ? L.def : S.eje[w]) + 1) % L.length); };
   const cv = $('#c' + w); let ar = null;
+  const enlaceEn = (x, y) => { const L = ejes(k); let best = -1, bd = S.modelo === 'bolas' ? 11 : 16; if (L.length < 2) return -1;
+    (cv._bk || []).forEach(([x1,y1,x2,y2,a,b]) => { const i = L.findIndex(q => (q.a === a && q.b === b) || (q.a === b && q.b === a)); if (i < 0) return;
+      const t = Math.max(.15, Math.min(.85, ((x-x1)*(x2-x1) + (y-y1)*(y2-y1)) / ((x2-x1)**2 + (y2-y1)**2 || 1))), d = Math.hypot(x - x1 - t*(x2-x1), y - y1 - t*(y2-y1)); if (d < bd) { bd = d; best = i; } });
+    return best; };
   const gira = (dx, dy) => { R[w] = mm(mm(rotX(dy), rotY(dx)), R[w]);
     if (S.lock) { if (w === 'B') R.A = esOptica() ? mm(ESP, mm(R.B, ESP)) : R.B; syncB(); } dibujaTodo(); };
   let ini = null, mov = 0;
   cv.onpointerdown = e => { ar = ini = [e.clientX, e.clientY]; mov = 0; cv.setPointerCapture(e.pointerId); cv.classList.add('ag'); };
   cv.onpointercancel = () => { ar = null; cv.classList.remove('ag'); };
   cv.onpointerup = e => { ar = null; cv.classList.remove('ag'); if (mov > 5 || (S.sup && w === 'A')) return;   // un toque sin arrastrar elige el enlace más cercano
-    const esc = window.__esc || 1, r = cv.getBoundingClientRect(), x = (e.clientX - r.left)/esc, y = (e.clientY - r.top)/esc, L = ejes(k); let best = -1, bd = S.modelo === 'bolas' ? 11 : 16;
-    (cv._bk || []).forEach(([x1,y1,x2,y2,a,b]) => { const i = L.findIndex(q => (q.a === a && q.b === b) || (q.a === b && q.b === a)); if (i < 0) return;
-      const t = Math.max(.15, Math.min(.85, ((x-x1)*(x2-x1) + (y-y1)*(y2-y1)) / ((x2-x1)**2 + (y2-y1)**2 || 1))), d = Math.hypot(x - x1 - t*(x2-x1), y - y1 - t*(y2-y1)); if (d < bd) { bd = d; best = i; } });
+    const esc = window.__esc || 1, r = cv.getBoundingClientRect(), best = enlaceEn((e.clientX - r.left)/esc, (e.clientY - r.top)/esc);
     if (best >= 0) eligeEje(best); };
   cv.onpointermove = e => { const esc = window.__esc || 1;
     if (ar) { const dx = (e.clientX - ar[0])/esc, dy = (e.clientY - ar[1])/esc; ar = [e.clientX, e.clientY]; mov += Math.abs(dx) + Math.abs(dy); if (mov > 5) gira(dx*.011, dy*.011); return; }
     if (e.pointerType !== 'mouse') return;
     const r = cv.getBoundingClientRect(), x = (e.clientX - r.left)/esc, y = (e.clientY - r.top)/esc; let best = null;
     (cv._pk || []).forEach(p => { if (Math.hypot(p[0]-x, p[1]-y) < p[2] && (!best || p[4] > best[4])) best = p; });
-    resalta(w, best ? best[3] : null); };
+    resalta(w, best ? best[3] : null); cv.style.cursor = !(S.sup && w === 'A') && enlaceEn(x, y) >= 0 ? 'pointer' : ''; };
   cv.onpointerleave = () => { if (!ar) resalta(w, null); };
   cv.onkeydown = e => { const d = { ArrowLeft:[-.14,0], ArrowRight:[.14,0], ArrowUp:[0,-.14], ArrowDown:[0,.14] }[e.key]; if (d) { e.preventDefault(); gira(d[0], d[1]); } };
   pinta(w);
@@ -233,9 +240,10 @@ function girar(w) { const k = w === 'A' ? S.a : S.b, m = ejeSel(w), t0 = perform
 function centro() { const [tp] = tipoPar(), T = TIPO[tp], ok = resuelto(), fa = FAM[famDe(S.a)];
   const n0 = tp === 'misma' && enReto() ? 'la misma, en otra postura' : T.n[0];
   const ins = (i, extra = '') => `<div>${ok ? `<span class="ins ${T.b[i] ? 'di' : 'ig'}" title="${T.b[i] ? 'Distinta' : 'Igual'}">${T.b[i] ? '≠' : '='}</span><small>${i ? T.n[i] : n0}</small>` : '<span class="ins inc">?</span>'}${extra}</div>`;
-  $('#mid').innerHTML = (ok ? (tp === 'no' ? `<div><span class="ins di">≠</span><small>distinta fórmula</small></div>` : `<div class="cf"><b class="fmol ${fa.lab.length > 6 ? 'lg' : ''}" title="Fórmula molecular: la misma en A y en B">${sub(fa.lab)}</b><span class="ins ig mini">=</span></div>`) : '<div><span class="ins inc">?</span><small>fórmula</small></div>')
+  $('#mid').innerHTML = (ok ? (tp === 'no' ? `<div><span class="ins di">≠</span><small>distinta fórmula</small></div>` : `<div class="cf"><b class="fmol" title="Fórmula molecular: la misma en A y en B">${sub(fa.lab)}</b><span class="ins ig mini">=</span></div>`) : '<div><span class="ins inc">?</span><small>fórmula</small></div>')
     + ins(0, `<button class="btn cand ${S.lock ? 'on' : ''}" id="lock" aria-pressed="${S.lock}" aria-label="Girar las dos a la vez" title="Girar las dos a la vez">⇄</button><small class="cs">${S.lock ? 'giran a la vez' : 'giran por separado'}</small>`)
     + ins(1) + ins(2) + ins(3) + (tp === 'optica' && ok ? `<i class="espejo" id="esp" title="Espejo"></i>` : '');
+  const fm = $('#mid .fmol'); if (fm) { let fs = 20; while (fm.offsetWidth > 88 && fs > 14) { fs -= .5; fm.style.fontSize = fs + 'px'; } }
   const e = $('#esp'); if (e) { const c = $('#mid').children[1]; e.style.top = c.offsetTop + 'px'; e.style.height = c.offsetHeight + 'px'; }
   $('#lock').onclick = () => { S.lock = !S.lock; syncB(); centro(); dibujaTodo(); };
 }
@@ -248,7 +256,7 @@ function controles(conFoco) { const els = [...new Set([...MOL[S.a].el, ...MOL[S.
     <div class="l"><span>Modelo</span><div class="seg"><button data-mo="bolas" aria-pressed="${S.modelo === 'bolas'}">Bolas y varillas</button><button data-mo="compacto" aria-pressed="${S.modelo === 'compacto'}">Compacto</button></div></div>
     ${conFoco ? `<button class="btn chk ${S.foco ? 'on' : ''}" id="foco" aria-pressed="${S.foco}"><i>${S.foco ? '✓' : ''}</i> Resaltar la diferencia</button>` : ''}
     <button class="btn chk ${S.sup ? 'on' : ''}" id="sup" aria-pressed="${S.sup}"><i>${S.sup ? '✓' : ''}</i> Superponer B sobre A</button>
-    <div class="ley">${els.map(e => `<span><i style="background:${COL[e][1]}"></i>${NOMEL[e]}</span>`).join('')}</div></div>`; }
+    <div class="ley"><span class="lt">Átomos</span>${els.map(e => `<span title="${NOMEL[e]}"><i style="background:${COL[e][1]}"></i>${e}<span class="sr"> (${NOMEL[e]})</span></span>`).join('')}</div></div>`; }
 function panel() { const [tp, msg, chip] = tipoPar(), T = TIPO[tp], P = $('#panel');
   if (enReto()) { const r = RETO[S.q.i], resp = S.q.resp[S.q.i], ok = resp === r.r;
     P.innerHTML = `<p class="tit">Pareja ${S.q.i + 1} de ${RETO.length}</p><h2 class="tipo">¿Qué relación hay entre A y B?</h2>
@@ -305,10 +313,10 @@ function ponModo(m) { S.modo = m; limpia();
   if (m === 'reto') cargaReto(S.q.i); else { S.base = {A:0,B:0}; S.esp = {A:false,B:false}; S.lock = true; S.foco = false; S.fam = Math.max(0, S.vis.includes(S.fam) ? S.fam : S.vis[0]); [S.a, S.b] = FAM[S.fam].def; R.A = VISTA0(); todo(); } }
 
 /* ---------- diálogos ---------- */
-function abre(d) { const z = movil() ? 1 : Math.max(1, window.__esc || 1); d.style.zoom = z; d.style.setProperty('--z', z); d.showModal(); }
+function abre(d) { const z = movil() ? 1 : Math.max(1, window.__esc || 1); d.style.zoom = z; d.style.setProperty('--z', z); d.tabIndex = -1; d.showModal(); d.focus(); }
 function galeria() { const f = FAM[S.fam], D = $('#dlg-gal');
   $('#gal-tit').innerHTML = `Toda la familia ${sub(f.lab)} <small>${f.mols.length} ${f.mols.length === FAM[S.fam].mols.length && /de sus/.test(f.guia) ? 'de sus isómeros' : 'isómeros'} · ${f.M} g/mol</small>`;
-  $('#gal-c').innerHTML = f.mols.map(k => `<article class="tar"><canvas data-k="${k}"></canvas><h3>${INFO[k].nom}</h3><p>${INFO[k].com || '&nbsp;'}</p><div class="gesq" data-k="${k}"></div>
+  $('#gal-c').innerHTML = f.mols.map(k => `<article class="tar"><canvas data-k="${k}"></canvas><h3>${INFO[k].nom}</h3><p>${INFO[k].com || '&nbsp;'}</p>${INFO[k].semi ? `<div class="gsemi"><span class="stx">${semiHTML(k)}</span></div>` : ''}<div class="gesq" data-k="${k}"></div>
     <div class="gb"><button class="btn ${S.a === k ? 'on' : ''}" data-pa="${k}"><span class="la">Poner en A</span><span class="co">En A</span></button><button class="btn ${S.b === k ? 'on' : ''}" data-pb="${k}"><span class="la">Poner en B</span><span class="co">En B</span></button></div></article>`).join('');
   D.classList.toggle('pocas', f.mols.length <= 3); abre(D);
   D.querySelectorAll('canvas').forEach(cv => pinta3D(cv, [{ k: cv.dataset.k, P: MOL[cv.dataset.k].p.map(p => mv(R.A, p)), alfa: 1 }], { modelo: S.modelo, rmax: radioMax(f.mols) }));
@@ -326,7 +334,7 @@ function ampliar(fila) { const D = $('#dlg-amp'), oc = enReto() && !resuelto(); 
 }
 function tostada(t) { const e = $('#tostada'); e.textContent = t; e.hidden = false; clearTimeout(tostada.t); tostada.t = setTimeout(() => e.hidden = true, 3200); }
 function enlace() { const u = new URL(location.href.split('?')[0].split('#')[0]);
-  if (enReto()) u.searchParams.set('modo', 'reto'); else { u.searchParams.set('f', FAM[S.fam].id); u.searchParams.set('a', S.a); u.searchParams.set('b', S.b); }
+  if (enReto()) u.searchParams.set('modo', 'reto'); else { u.searchParams.set('f', FAM[S.fam].id); u.searchParams.set('a', S.a); u.searchParams.set('b', S.b); if (S.eje.A != null) u.searchParams.set('ea', S.eje.A); if (S.eje.B != null) u.searchParams.set('eb', S.eje.B); }
   if (S.modelo === 'compacto') u.searchParams.set('modelo', 'compacto'); if (S.foco && !enReto()) u.searchParams.set('dif', '1'); if (S.sup && !enReto()) u.searchParams.set('sup', '1');
   const ok = () => tostada('Enlace copiado: abre el visor tal como lo ves ahora'), no = () => tostada(u.href);
   try { navigator.clipboard.writeText(u.href).then(ok, no); } catch (e) { no(); } }
@@ -350,5 +358,6 @@ document.addEventListener('fullscreenchange', () => { if (!document.fullscreenEl
 $$('#modo button').forEach(b => b.onclick = () => ponModo(b.dataset.modo));
 $('#b-enlace').onclick = enlace; $('#b-proy').onclick = proyeccion; $('#b-ayuda').onclick = () => abre($('#dlg-ayuda'));
 $$('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+if (!enReto()) [['ea', 'A', S.a], ['eb', 'B', S.b]].forEach(([p, w, k]) => { const i = parseInt(q.get(p), 10); if (i >= 0 && i < ejes(k).length) S.eje[w] = i; });
 ajusta(); if (enReto()) cargaReto(0); else todo();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(todo);

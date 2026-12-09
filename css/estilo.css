@@ -214,3 +214,21 @@ td:not(:first-child){padding-left:8px}
 .movil .girs{right:4px;bottom:4px;gap:4px}.movil .v3 .gir.otro{width:26px;font-size:14px}
 .v3 .aviso:has(~.girs){max-width:calc(100% - 232px)}.movil .v3 .aviso:has(~.girs){max-width:calc(100% - 8px)}
 .bajo .v3 .geo{left:auto;right:9px;top:5px;max-width:calc(100% - 110px);text-align:right;line-height:1.15}
+
+/* ---- auditoría de interfaz ---- */
+.mid{grid-template-columns:minmax(0,1fr)}
+.mid small{max-width:92px}
+.fmol.lg{font-size:20px;padding:1px 7px}
+.panel{overflow-x:hidden}
+td:first-child,th:first-child{white-space:normal;line-height:1.15}
+td:not(:first-child){padding-left:6px}
+.v3 .gir .mk{width:14px;height:5px;border-radius:3px;background:#c4a1ff;box-shadow:0 0 0 1px #0b141d;flex:none;margin-right:7px;display:inline-block;vertical-align:3px}
+.movil .v3 .gir .mk{width:9px;margin-right:4px}
+.dlg:focus{outline:none}
+.tar canvas{height:150px}
+.pocas .gal{grid-template-columns:repeat(auto-fit,minmax(240px,420px));justify-content:center}
+.gsemi{overflow:hidden;white-space:nowrap}.gsemi .stx{font-size:17px}
+.movil .gsemi{display:none}
+.ley{gap:14px}.ley>span{font-weight:650;color:var(--ink)}.ley .lt{font-weight:400;color:var(--mut)}.ley i{margin-right:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+td,th{padding-top:4px;padding-bottom:4px}.panel{gap:7px}
