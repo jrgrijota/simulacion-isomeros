@@ -87,9 +87,9 @@ const INFO = {
     fn:'halo', esq:'l', grp:'los dos Cl', pos:'<b>uno en cada carbono</b>', p:{ eb:'48 °C', f:'−50 °C', mu:'0 D' } },
   /* C4H4O4 */
   mal:  { chip:'(Z) · ácido maleico', nom:'ácido (Z)-butenodioico', com:'maleico · cis', semi:['HO',0,'O',2,'C',1,'–','CH',3,'=','CH',4,'–','C',5,'O',6,'OH',7], foco:[1,5],
-    fn:'acido', p:{ f:'135 °C', s:'≈ 480 g/L', q:'forma un anhídrido' } },
+    fn:'acido', p:{ f:'135 °C', s:'≈ 480 g/L', q:'da anhídrido' } },
   fum:  { chip:'(E) · ácido fumárico', nom:'ácido (E)-butenodioico', com:'fumárico · trans', semi:['HO',0,'O',2,'C',1,'–','CH',3,'=','CH',4,'–','C',5,'O',6,'OH',7], foco:[1,5],
-    fn:'acido', p:{ f:'287 °C', s:'≈ 6 g/L', q:'no lo forma' } },
+    fn:'acido', p:{ f:'287 °C', s:'≈ 6 g/L', q:'no lo da' } },
   /* CHBrClF */
   bcfS: { chip:'(S)', nom:'(S)-bromoclorofluorometano', semi:['C',1,'H',1,'Br',3,'Cl',2,'F',0], foco:[1], p:{ eb:'36 °C', d:'1,98 g/cm³', lp:'dextrógira (+)' } },
   bcfR: { chip:'(R)', nom:'(R)-bromoclorofluorometano', semi:['C',1,'H',1,'Br',3,'Cl',2,'F',0], foco:[1], p:{ eb:'36 °C', d:'1,98 g/cm³', lp:'levógira (−)' } },
