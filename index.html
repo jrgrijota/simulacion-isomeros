@@ -7,7 +7,8 @@
     <!-- Página pública de esta simulación: simulaciencia.es. Esta dirección (github.io) es la que carga la web dentro de un iframe; la canónica evita que los buscadores la indexen como página aparte. -->
     <meta name="description" content="Visor de isomería para Bachillerato: compara dos isómeros fila a fila con su modelo 3D de geometría calculada y sus fórmulas semidesarrollada, desarrollada y esquemática. Isómeros de cadena, posición y función, cis-trans y enantiómeros.">
     <link rel="canonical" id="canonical" href="https://simulaciencia.es/simulaciones/isomeros/">
-    <link rel="stylesheet" href="css/estilo.css?v=1">
+    <script>(function(){var d={"en":"en/simulations/","ca":"ca/simulacions/","eu":"eu/simulazioak/","gl":"gl/simulacions/"}[new URLSearchParams(location.search).get('lang')];if(d)document.getElementById('canonical').href='https://simulaciencia.es/'+d+'isomeros/';})();</script>
+    <link rel="stylesheet" href="css/estilo.css?v=3">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <script src="js/estadisticas.js" data-sim="sim-isomeros"></script>
 </head>
@@ -42,18 +43,19 @@
 <dialog id="dlg-ayuda" class="dlg">
     <h2>Cómo se usa</h2>
     <div class="dlg-c ayuda">
-        <p><b>Isómeros</b> son compuestos con la misma fórmula molecular y distinta estructura. Elige una fórmula molecular y un isómero en cada ventana: las filas están alineadas para comparar el <b>modelo 3D</b> y las fórmulas <b>semidesarrollada</b>, <b>desarrollada</b> y <b>esquemática</b>.</p>
+        <p data-i18n="ayuda-1"><b>Isómeros</b> son compuestos con la misma fórmula molecular y distinta estructura. Elige una fórmula molecular y un isómero en cada ventana: las filas están alineadas para comparar el <b>modelo 3D</b> y las fórmulas <b>semidesarrollada</b>, <b>desarrollada</b> y <b>esquemática</b>.</p>
         <ul>
-            <li>La columna central dice, fila a fila, si esa representación es <b>igual (=)</b> o <b>distinta (≠)</b> en A y en B: así se ve qué fórmula hace falta para distinguir cada tipo de isómero.</li>
-            <li><b>Arrastra</b> un modelo para girarlo (o usa las flechas del teclado). Con ⇄ giran los dos a la vez.</li>
-            <li>Pasa por un átomo o un grupo y se resalta en las cuatro representaciones.</li>
-            <li><b>Girar el enlace</b>: un enlace sencillo gira con facilidad y la molécula sigue siendo la misma; un doble enlace no gira. El enlace que va a girar se ve en violeta; para elegir otro, tócalo en el modelo o pulsa ↻.</li>
-            <li><b>Superponer B sobre A</b> coloca B en transparente encima de A: si no coinciden átomo a átomo, son compuestos distintos.</li>
-            <li><b>Ver toda la familia</b> muestra juntos todos los isómeros de esa fórmula. Con ⤢ se amplía cualquier fórmula.</li>
-            <li><b>¿Son isómeros?</b> propone 12 parejas para decidir qué relación hay entre ellas. No hay puntos.</li>
-            <li><b>Enlace</b> copia una dirección que abre el visor tal como está, para dejárselo preparado a la clase.</li>
+            <li data-i18n="ayuda-2">La columna central dice, fila a fila, si esa representación es <b>igual (=)</b> o <b>distinta (≠)</b> en A y en B: así se ve qué fórmula hace falta para distinguir cada tipo de isómero.</li>
+            <li data-i18n="ayuda-3"><b>Arrastra</b> un modelo para girarlo (o usa las flechas del teclado). Con ⇄ giran los dos a la vez.</li>
+            <li data-i18n="ayuda-4">Pasa por un átomo o un grupo y se resalta en las cuatro representaciones.</li>
+            <li data-i18n="ayuda-5"><b>Girar el enlace</b>: un enlace sencillo gira con facilidad y la molécula sigue siendo la misma; un doble enlace no gira. El enlace que va a girar se ve en violeta; para elegir otro, tócalo en el modelo o pulsa ↻.</li>
+            <li data-i18n="ayuda-6"><b>Polaridad</b>: marca δ+ y δ− en los enlaces polares y dibuja cada momento de enlace (flecha blanca) y el momento dipolar de la molécula (flecha amarilla). Aquí las flechas apuntan hacia δ−, como se suele hacer en Química; la IUPAC y la Física definen el momento dipolar al revés, de − a +. El valor de μ es el medido en fase gas (NSRDS-NBS 10 y Stenutz); si no hay medida, aparece con ≈ el calculado. La dirección, el valor calculado y el color del modelo compacto (rojo δ−, azul δ+) salen de un cálculo cuántico aproximado (GFN2-xTB) de la conformación que ves: si giras un enlace, el dipolo cambia. El μ medido es un promedio de todas las conformaciones (en el benceno-1,4-diol, por ejemplo, la forma dibujada tiene μ ≈ 0, pero la molécula real no). Si μ = 0, los momentos de enlace se anulan. Con –OH o –NH, la temperatura de ebullición depende también de los puentes de hidrógeno.</li>
+            <li data-i18n="ayuda-7"><b>Superponer B sobre A</b> coloca B en transparente encima de A: si no coinciden átomo a átomo, son compuestos distintos.</li>
+            <li data-i18n="ayuda-8"><b>Ver toda la familia</b> muestra juntos todos los isómeros de esa fórmula. Con ⤢ se amplía cualquier fórmula.</li>
+            <li data-i18n="ayuda-9"><b>¿Son isómeros?</b> propone 12 parejas para decidir qué relación hay entre ellas. No hay puntos.</li>
+            <li data-i18n="ayuda-10"><b>Enlace</b> copia una dirección que abre el visor tal como está, para dejárselo preparado a la clase.</li>
         </ul>
-        <p class="fino">Los modelos 3D no son dibujos: su geometría está calculada (campo de fuerzas MMFF94, con RDKit) y muestra la conformación más estable de la molécula aislada. Las moléculas reales vibran y giran sus enlaces sencillos continuamente. Los dobles enlaces del benceno se dibujan alternos, aunque sus seis enlaces son iguales. Propiedades: valores de tablas, redondeados.</p>
+        <p data-i18n="ayuda-11" class="fino">Los modelos 3D no son dibujos: su geometría está calculada (campo de fuerzas MMFF94, con RDKit) y muestra la conformación más estable de la molécula aislada. Las moléculas reales vibran y giran sus enlaces sencillos continuamente. Los dobles enlaces del benceno se dibujan alternos, aunque sus seis enlaces son iguales. Propiedades: valores redondeados del <i>CRC Handbook of Chemistry and Physics</i> (97.ª ed.) y de PubChem; momentos dipolares de NSRDS-NBS 10 (Nelson, Lide y Maryott, 1967) y stenutz.eu.</p>
     </div>
     <form method="dialog"><button class="btn pri">Cerrar</button></form>
 </dialog>
@@ -69,10 +71,15 @@
 </dialog>
 <div class="tostada" id="tostada" role="status" aria-live="polite" hidden></div>
 
-<script src="js/datos.js?v=1"></script>
-<script src="js/catalogo.js?v=1"></script>
-<script src="js/formulas.js?v=1"></script>
-<script src="js/app.js?v=1"></script>
+<script src="js/i18n-en.js?v=1"></script>
+<script src="js/i18n-ca.js?v=1"></script>
+<script src="js/i18n-eu.js?v=1"></script>
+<script src="js/i18n-gl.js?v=1"></script>
+<script src="js/i18n.js?v=1"></script>
+<script src="js/datos.js?v=3"></script>
+<script src="js/catalogo.js?v=3"></script>
+<script src="js/formulas.js?v=3"></script>
+<script src="js/app.js?v=5"></script>
 <script src="js/sello.js" data-contenedor="#sello-aqui" data-esquina="tl"></script>
 </body>
 </html>
