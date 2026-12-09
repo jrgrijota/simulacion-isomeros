@@ -246,6 +246,8 @@ for fam, d in FAM:
         eje, gira = elige_eje(m, k)
         o = {'el': [a.GetSymbol() for a in m.GetAtoms()], 'p': np.round(P, 3).tolist(), 'b': kek_bonds(m), 'g': g,
              'des': desarrollada(m, P), 'sk': esquematica(smi), 'anillo': m.GetRingInfo().NumRings() > 0}
+        AllChem.ComputeGasteigerCharges(m)   # cargas parciales aproximadas (Gasteiger): capa «Polaridad»
+        o['q'] = [round(a.GetDoubleProp('_GasteigerCharge'), 3) for a in m.GetAtoms()]
         if eje: o['eje'] = eje; o['lado'] = side(m, eje[0], eje[1]); o['gira'] = gira
         out[k] = o
         print(f'{k:6s} {f:8s} M={Descriptors.MolWt(m):.2f} CIP={cip} Z/E={st} eje={eje} gira={gira}', file=sys.stderr)

@@ -239,3 +239,11 @@ const RETO = [
   { a:'b1e', b:'cbu', r:'estruct', m:'Misma fórmula, C<sub>4</sub>H<sub>8</sub>: una cadena abierta con un doble enlace y un anillo. Son <b>isómeros estructurales</b>.' }
 ];
 const RESP = [['misma', 'La misma molécula'], ['estruct', 'Isómeros estructurales'], ['cistrans', 'Isómeros cis-trans'], ['optica', 'Enantiómeros'], ['no', 'No son isómeros']];
+
+/* Momento dipolar en fase gas (D). Fuentes: NSRDS-NBS 10 (Nelson, Lide y Maryott, 1967) y, donde no está, la tabla de
+   stenutz.eu; 0 por simetría en las moléculas con centro de simetría o ejes que lo anulan. null: sin dato fiable en tablas. */
+const MU = { but:0, mpr:0.13, pen:0, mbu:0.13, dmp:0, p1ol:1.68, p2ol:1.66, mee:1.23, b1ol:1.66, b2ol:1.41, mp1ol:1.64, mp2ol:1.31, dee:1.15,
+  pal:2.52, pona:2.88, alil:1.60, apr:1.75, etme:1.72, meet:1.93, pa1:1.17, pa2:1.19, nme:0.84, tma:0.61, oxi:0.62, mxi:0.30, pxi:0, etb:0.59,
+  b1e:0.34, zb2e:0.30, eb2e:0, mpe:0.50, cbu:0, mcp:0.14, dce11:1.34, zdce:1.90, edce:0, mal:null, fum:null, bcfS:null, bcfR:null,
+  lacS:null, lacR:null, hpa3:null, alaS:null, alaR:null, carR:null, carS:null, etol:1.69, dme:1.30, p2ona:2.70, p3ona:2.70, pnal:2.57,
+  odf:null, mdf:null, pdf:null, cpe:0, mcb:null, p1e:0.5, pe1ol:1.70, pe2ol:1.66, pe3ol:1.64, epr:1.16 };

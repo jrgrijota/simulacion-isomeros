@@ -7,7 +7,7 @@
     <!-- Página pública de esta simulación: simulaciencia.es. Esta dirección (github.io) es la que carga la web dentro de un iframe; la canónica evita que los buscadores la indexen como página aparte. -->
     <meta name="description" content="Visor de isomería para Bachillerato: compara dos isómeros fila a fila con su modelo 3D de geometría calculada y sus fórmulas semidesarrollada, desarrollada y esquemática. Isómeros de cadena, posición y función, cis-trans y enantiómeros.">
     <link rel="canonical" id="canonical" href="https://simulaciencia.es/simulaciones/isomeros/">
-    <link rel="stylesheet" href="css/estilo.css?v=1">
+    <link rel="stylesheet" href="css/estilo.css?v=2">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <script src="js/estadisticas.js" data-sim="sim-isomeros"></script>
 </head>
@@ -48,6 +48,7 @@
             <li><b>Arrastra</b> un modelo para girarlo (o usa las flechas del teclado). Con ⇄ giran los dos a la vez.</li>
             <li>Pasa por un átomo o un grupo y se resalta en las cuatro representaciones.</li>
             <li><b>Girar el enlace</b>: un enlace sencillo gira con facilidad y la molécula sigue siendo la misma; un doble enlace no gira. El enlace que va a girar se ve en violeta; para elegir otro, tócalo en el modelo o pulsa ↻.</li>
+            <li><b>Polaridad</b>: marca δ+ y δ− en los enlaces polares y dibuja cada momento de enlace (flecha blanca) y el momento dipolar de la molécula (flecha amarilla). Las flechas apuntan hacia δ−, como se hace en Química (en Física se dibujan al revés). El valor de μ es el medido en fase gas (tablas NBS y Stenutz); la dirección y el color del modelo compacto (rojo δ−, azul δ+) salen de cargas parciales aproximadas, así que son orientativos. Si μ = 0, los momentos de enlace se anulan. Con –OH o –NH, la temperatura de ebullición depende también de los puentes de hidrógeno.</li>
             <li><b>Superponer B sobre A</b> coloca B en transparente encima de A: si no coinciden átomo a átomo, son compuestos distintos.</li>
             <li><b>Ver toda la familia</b> muestra juntos todos los isómeros de esa fórmula. Con ⤢ se amplía cualquier fórmula.</li>
             <li><b>¿Son isómeros?</b> propone 12 parejas para decidir qué relación hay entre ellas. No hay puntos.</li>
@@ -69,10 +70,10 @@
 </dialog>
 <div class="tostada" id="tostada" role="status" aria-live="polite" hidden></div>
 
-<script src="js/datos.js?v=1"></script>
-<script src="js/catalogo.js?v=1"></script>
-<script src="js/formulas.js?v=1"></script>
-<script src="js/app.js?v=1"></script>
+<script src="js/datos.js?v=2"></script>
+<script src="js/catalogo.js?v=2"></script>
+<script src="js/formulas.js?v=2"></script>
+<script src="js/app.js?v=2"></script>
 <script src="js/sello.js" data-contenedor="#sello-aqui" data-esquina="tl"></script>
 </body>
 </html>
