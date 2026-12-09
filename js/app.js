@@ -103,7 +103,7 @@ const _pol = {};
 function polares(k) { if (_pol[k]) return _pol[k]; const m = MOL[k];
   return _pol[k] = m.b.filter(([a, b]) => Math.abs(EN[m.el[a]] - EN[m.el[b]]) >= .4).map(([a, b]) => EN[m.el[a]] < EN[m.el[b]] ? [a, b] : [b, a]); }
 const fmtD = v => v.toFixed(v >= 1 || v === 0 ? 1 : 2).replace('.', ',').replace(/,0$/, '') + ' D';
-const muTxt = k => MU[k] == null ? 'sin dato' : MU[k] === 0 ? '0 D' : fmtD(MU[k]);
+const muTxt = k => MU[k] == null ? '≈ ' + (MOL[k].mu < .1 ? '0 D' : fmtD(MOL[k].mu)) : MU[k] === 0 ? '0 D' : fmtD(MU[k]);
 const RGBC = { C:[150,160,170], H:[244,246,248], O:[240,78,56], N:[74,116,236], Cl:[66,200,100], Br:[186,82,48], F:[58,208,196] };
 /* Modelo compacto: esferas con búfer de profundidad, para que se corten entre sí como cuerpos reales. at: [x, y, z, r, [r,g,b]] en píxeles */
 function esferas(Wp, Hp, at, esp) {   // esp: {q: [[x, y, z, q]] en píxeles, k: píxeles por Å} → mapa de potencial electrostático
@@ -139,14 +139,15 @@ function capaPolar(g, c, pr, s, bolas) { const m = MOL[c.k], P = c.P, mov = movi
     const lx = x + r * .75 + 9, ly = y - r * .75 - 7; cajas.push([lx - 14, ly - 11, lx + 14, ly + 11]);
     etiqueta(g, 'δ' + sg, lx, ly, sg === '−' ? '#ff8f80' : '#9ec1ff', fs); });
   // resultante: dirección de las cargas aproximadas, valor de tablas
-  const mu = MU[c.k], d = [0, 1, 2].map(j => P.reduce((t, p, i) => t + m.q[i] * p[j], 0)), dn = Math.hypot(...d);
-  if (mu == null || mu === 0 || dn < .03) return;   // sin dato de tablas: sin flecha resultante
+  // μ = Σ q·r (cargas GFN2-xTB, sigue al giro de enlaces) + dipolos atómicos (pares solitarios), que giran con la molécula
+  const calc = MU[c.k] == null, mu = calc ? m.mu : MU[c.k], dr = c.R ? mv(c.R, m.dr) : m.dr, d = [0, 1, 2].map(j => P.reduce((t, p, i) => t + m.q[i] * p[j], 0) + dr[j]), dn = Math.hypot(...d);
+  if (mu < .1 || dn < .02) return;   // μ nulo o casi: sin flecha resultante
   const pes = P.filter((p, i) => m.el[i] !== 'H'), cen = [0, 1, 2].map(j => pes.reduce((t, p) => t + p[j], 0) / pes.length);
   const u = d.map(v => -v / (dn || 1)), L3 = Math.min(3.4, .4 + mu * 1.05);
   const a0 = pr(cen.map((v, j) => v - u[j] * L3 * .35)), a1 = pr(cen.map((v, j) => v + u[j] * L3 * .65));
   flecha(g, a0[0], a0[1], a1[0], a1[1], '#ffd75e', mov ? 4 : 6, true);
   const ux = a1[0] - a0[0], uy = a1[1] - a0[1], L = Math.hypot(ux, uy) || 1;
-  const W = g.canvas.clientWidth, H = g.canvas.clientHeight, t = 'μ = ' + fmtD(mu); g.font = `700 ${fs}px system-ui`; const hw = g.measureText(t).width / 2 + 4, hh = fs * .7;
+  const W = g.canvas.clientWidth, H = g.canvas.clientHeight, t = 'μ ' + (calc ? '≈ ' : '= ') + fmtD(mu); g.font = `700 ${fs}px system-ui`; const hw = g.measureText(t).width / 2 + 4, hh = fs * .7;
   const ex = ux / L, ey = uy / L, sit = ([x, y]) => [Math.max(hw + 6, Math.min(W - hw - 6, x)), Math.max(mov ? 26 : 56, Math.min(H - 48, y))];
   // sitio para «μ = …»: delante de la punta o a un lado, donde no tape las etiquetas δ
   const cand = [[a1[0] + ex * (hw + 8), a1[1] + ey * 20], [a1[0] - ey * (hw + 10), a1[1] + ex * 22], [a1[0] + ey * (hw + 10), a1[1] - ex * 22], [a0[0] - ex * (hw + 8), a0[1] - ey * 20]].map(sit);
@@ -201,7 +202,7 @@ function capaSup() { // B colocada sobre A
   const sp = S.a === S.b ? MOL[S.b].p : (SUP[S.a + '|' + S.b] || MOL[S.b].p); return { k: S.b, P: sp.map(p => mv(R.A, p)), alfa: .5 }; }
 function dibuja(w) {
   const cv = $('#c' + w); if (!cv) return; const k = w === 'A' ? S.a : S.b;
-  const e = ejeSel(w), capas = [{ k, P: coords(k, S.base[w] + S.tors[w], e).map(p => mv(R[w], p)), alfa: 1 }];
+  const e = ejeSel(w), capas = [{ k, P: coords(k, S.base[w] + S.tors[w], e).map(p => mv(R[w], p)), R: R[w], alfa: 1 }];
   if (S.sup && w === 'A') capas.push(capaSup());
   pinta3D(cv, capas, { modelo: S.modelo, rmax: radioMax(molsVista()), hi: S.hi[w], foco: S.foco && resuelto(), eje: S.sup && w === 'A' ? null : e, pk: true, pol: S.pol && resuelto() });
 }
@@ -297,10 +298,10 @@ function centro() { const [tp] = tipoPar(), T = TIPO[tp], ok = resuelto(), fa = 
 /* ---------- panel derecho ---------- */
 function tablaProp() { const fa = famDe(S.a), fb = famDe(S.b); if (fa !== fb) return ''; const f = FAM[fa], A = INFO[S.a], B = INFO[S.b];
   return `<table><tr><th>Propiedades</th><th><i>A</i></th><th><i>B</i></th></tr><tr class="igual"><td>Masa molar</td><td>${f.M} g/mol</td><td>${f.M} g/mol</td></tr>${f.filas.filter(c => !(S.pol && c === 'mu')).map(c => `<tr class="${A.p[c] === B.p[c] ? 'igual' : 'dist'}"><td>${FILAS[c]}</td><td>${A.p[c] || '—'}</td><td>${B.p[c] || '—'}</td></tr>`).join('')}${S.pol ? filaMu() : ''}</table>`; }
-function filaMu() { const a = muTxt(S.a), b = muTxt(S.b); if (MU[S.a] == null && MU[S.b] == null) return ''; return `<tr class="${a === b ? 'igual' : 'dist'} fmu"><td>Momento dipolar</td><td>${a}</td><td>${b}</td></tr>`; }
+function filaMu() { const a = muTxt(S.a), b = muTxt(S.b); return `<tr class="${a === b ? 'igual' : 'dist'} fmu"><td>Momento dipolar</td><td>${a}</td><td>${b}</td></tr>`; }
 const conHidrogeno = k => MOL[k].b.some(([a, b]) => { const e = [MOL[k].el[a], MOL[k].el[b]].sort().join(); return e === 'H,O' || e === 'H,N'; });
-function notaPolar(msg = '') { const hb = (conHidrogeno(S.a) || conHidrogeno(S.b)) && !/hidrógeno/.test(msg), co = S.modelo === 'compacto', sd = MU[S.a] == null && MU[S.b] == null;
-  return `<p class="msg npol"><span class="fl">⟶</span> hacia δ−${co ? ' · <span class="gr"></span> δ− a δ+' : ''} · ${sd ? 'sin μ en tablas' : 'μ de tablas'}${hb ? '. Con –OH o –NH cuentan también los <b>puentes de H</b>' : ''}.</p>`; }
+function notaPolar(msg = '') { const hb = (conHidrogeno(S.a) || conHidrogeno(S.b)) && !/hidrógeno/.test(msg), co = S.modelo === 'compacto', ca = MU[S.a] == null || MU[S.b] == null;
+  return `<p class="msg npol"><span class="fl">⟶</span> hacia δ− (la IUPAC, al revés)${co ? ' · <span class="gr"></span> δ− a δ+' : ''} · μ ${ca ? 'medido; ≈ calculado' : 'medido'}${hb ? '. Influyen los <b>puentes de H</b>' : ''}.</p>`; }
 function controles(conFoco) { const els = [...new Set([...MOL[S.a].el, ...MOL[S.b].el])];
   return `<div class="ctl"><div class="sep"></div>
     <div class="l"><span>Modelo</span><div class="seg"><button data-mo="bolas" aria-pressed="${S.modelo === 'bolas'}">Bolas y varillas</button><button data-mo="compacto" aria-pressed="${S.modelo === 'compacto'}">Compacto</button></div></div>

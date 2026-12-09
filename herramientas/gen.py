@@ -43,6 +43,12 @@ def side(m, a, b):
             seen.add(i); st.append(i)
     seen.discard(b); return sorted(seen)
 
+def xtb(m, P):
+    from tblite.interface import Calculator   # pip install tblite
+    c = Calculator('GFN2-xTB', np.array([a.GetAtomicNum() for a in m.GetAtoms()]), np.asarray(P) / 0.529177210903)
+    c.set('verbosity', 0); r = c.singlepoint()
+    return np.array(r.get('charges')), np.array(r.get('dipole')) * 0.529177210903   # e, e·Å
+
 def embed(smi, n=60):
     m = Chem.AddHs(Chem.MolFromSmiles(smi))
     ids = list(AllChem.EmbedMultipleConfs(m, n, randomSeed=7))
@@ -246,8 +252,13 @@ for fam, d in FAM:
         eje, gira = elige_eje(m, k)
         o = {'el': [a.GetSymbol() for a in m.GetAtoms()], 'p': np.round(P, 3).tolist(), 'b': kek_bonds(m), 'g': g,
              'des': desarrollada(m, P), 'sk': esquematica(smi), 'anillo': m.GetRingInfo().NumRings() > 0}
-        AllChem.ComputeGasteigerCharges(m)   # cargas parciales aproximadas (Gasteiger): capa «Polaridad»
-        o['q'] = [round(a.GetDoubleProp('_GasteigerCharge'), 3) for a in m.GetAtoms()]
+        # capa «Polaridad»: GFN2-xTB (tblite) en la misma geometría MMFF. q = cargas atómicas (e);
+        # dr = parte del momento dipolar que no dan las cargas (dipolos atómicos: pares solitarios), en e·Å;
+        # mu = |μ| calculado (D) de esta conformación, solo se usa si no hay dato medido en tablas.
+        xq, xd = xtb(m, P)
+        o['q'] = np.round(xq, 3).tolist()
+        o['dr'] = np.round(xd - (xq[:, None] * P).sum(0), 3).tolist()
+        o['mu'] = round(float(np.linalg.norm(xd)) / 0.2081943, 2)
         if eje: o['eje'] = eje; o['lado'] = side(m, eje[0], eje[1]); o['gira'] = gira
         out[k] = o
         print(f'{k:6s} {f:8s} M={Descriptors.MolWt(m):.2f} CIP={cip} Z/E={st} eje={eje} gira={gira}', file=sys.stderr)
@@ -274,4 +285,4 @@ for a, b, idx in CISTRANS:
     SUP[a + '|' + b] = np.round(kabsch(A, B, idx), 3).tolist()
     SUP[b + '|' + a] = np.round(kabsch(B, A, idx), 3).tolist()
 
-open('js/datos.js', 'w').write('// Generado por herramientas/gen.py (RDKit: ETKDG + MMFF94). No editar a mano.\nconst MOL=' + json.dumps(out, separators=(',', ':')) + ';\nconst SUP=' + json.dumps(SUP, separators=(',', ':')) + ';\n')
+open('js/datos.js', 'w').write('// Generado por herramientas/gen.py (RDKit: ETKDG + MMFF94; cargas y dipolo GFN2-xTB). No editar a mano.\nconst MOL=' + json.dumps(out, separators=(',', ':')) + ';\nconst SUP=' + json.dumps(SUP, separators=(',', ':')) + ';\n')

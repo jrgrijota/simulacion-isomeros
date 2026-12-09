@@ -14,12 +14,12 @@ const INFO = {
   mbu:  { chip:'2-metilbutano', nom:'2-metilbutano', com:'isopentano', semi:['CH3',0,'–','CH',1,'(CH3)',2,'–','CH2',3,'–','CH3',4], foco:[1,2],
     fn:'alcano', esq:'r1', cad:'una de 4 C con <b>un metilo</b>', p:{ eb:'28 °C', f:'−160 °C', e:'líquido' } },
   dmp:  { chip:'2,2-dimetilpropano', nom:'2,2-dimetilpropano', com:'neopentano', semi:['CH3',0,'–','C',1,'(CH3)2',2,'–','CH3',4], foco:[1,2,3],
-    fn:'alcano', esq:'r2', cad:'una de 3 C con <b>dos metilos</b> en el carbono central', p:{ eb:'9,5 °C', f:'−17 °C', e:'gas' } },
+    fn:'alcano', esq:'r2', cad:'una de 3 C con <b>dos metilos</b> en el carbono central', p:{ eb:'9,5 °C', f:'−16 °C', e:'gas' } },
   /* C3H8O */
   p1ol: { chip:'propan-1-ol', nom:'propan-1-ol', com:'alcohol', semi:['CH3',0,'–','CH2',1,'–','CH2',2,'OH',3], foco:[3],
-    fn:'alcohol', fg:'un alcohol (–OH)', esq:'l', grp:'–OH', pos:'en el <b>C1</b>', p:{ eb:'97 °C', f:'−126 °C', e:'líquido' } },
+    fn:'alcohol', fg:'un alcohol (–OH)', esq:'l', grp:'–OH', pos:'en el <b>C1</b>', p:{ eb:'97 °C', f:'−124 °C', e:'líquido' } },
   p2ol: { chip:'propan-2-ol', nom:'propan-2-ol', com:'alcohol', semi:['CH3',0,'–','CH',1,'OH',3,'–','CH3',2], foco:[3],
-    fn:'alcohol', fg:'un alcohol (–OH)', esq:'l', grp:'–OH', pos:'en el <b>C2</b>', p:{ eb:'82 °C', f:'−89 °C', e:'líquido' } },
+    fn:'alcohol', fg:'un alcohol (–OH)', esq:'l', grp:'–OH', pos:'en el <b>C2</b>', p:{ eb:'82 °C', f:'−88 °C', e:'líquido' } },
   mee:  { chip:'metoxietano', nom:'metoxietano', com:'éter', semi:['CH3',0,'–','CH2',1,'–','O',2,'–','CH3',3], foco:[2],
     fn:'eter', fg:'un éter (–O–)', esq:'l', p:{ eb:'7 °C', f:'−113 °C', e:'gas' } },
   /* C4H10O */
@@ -73,7 +73,7 @@ const INFO = {
   eb2e: { chip:'(E)-but-2-eno · trans', nom:'(E)-but-2-eno', com:'trans', semi:['CH3',0,'–','CH',1,'=','CH',2,'–','CH3',3], foco:[0,3],
     fn:'alqueno', esq:'l', cad:'una <b>cadena lineal</b>', grp:'el doble enlace', pos:'entre <b>C2 y C3</b>', p:{ eb:'0,9 °C', f:'−106 °C', e:'gas' } },
   mpe:  { chip:'2-metilpropeno', nom:'2-metilpropeno', com:'isobuteno', semi:['CH2',3,'=','C',1,'(CH3)',2,'–','CH3',0], foco:[1,2],
-    fn:'alqueno', esq:'r', cad:'una <b>ramificada</b>', p:{ eb:'−6,9 °C', f:'−140 °C', e:'gas' } },
+    fn:'alqueno', esq:'r', cad:'una <b>ramificada</b>', p:{ eb:'−6,9 °C', f:'−141 °C', e:'gas' } },
   cbu:  { chip:'ciclobutano', nom:'ciclobutano', com:'cicloalcano', foco:[],
     fn:'ciclo', esq:'c4', cad:'un <b>anillo de 4 C</b>', p:{ eb:'12,5 °C', f:'−91 °C', e:'gas' } },
   mcp:  { chip:'metilciclopropano', nom:'metilciclopropano', com:'cicloalcano', foco:[0],
@@ -82,7 +82,7 @@ const INFO = {
   dce11:{ chip:'1,1-', nom:'1,1-dicloroeteno', semi:['CH2',0,'=','C',1,'Cl2',2], foco:[2,3],
     fn:'halo', esq:'l', grp:'los dos Cl', pos:'en el <b>mismo carbono</b>', p:{ eb:'32 °C', f:'−122 °C', mu:'1,3 D' } },
   zdce: { chip:'(Z)-1,2- · cis', nom:'(Z)-1,2-dicloroeteno', com:'cis', semi:['CH',1,'Cl',0,'=','CH',2,'Cl',3], foco:[0,3],
-    fn:'halo', esq:'l', grp:'los dos Cl', pos:'<b>uno en cada carbono</b>', p:{ eb:'60 °C', f:'−81 °C', mu:'1,9 D' } },
+    fn:'halo', esq:'l', grp:'los dos Cl', pos:'<b>uno en cada carbono</b>', p:{ eb:'60 °C', f:'−80 °C', mu:'1,9 D' } },
   edce: { chip:'(E)-1,2- · trans', nom:'(E)-1,2-dicloroeteno', com:'trans', semi:['CH',1,'Cl',0,'=','CH',2,'Cl',3], foco:[0,3],
     fn:'halo', esq:'l', grp:'los dos Cl', pos:'<b>uno en cada carbono</b>', p:{ eb:'48 °C', f:'−50 °C', mu:'0 D' } },
   /* C4H4O4 */
@@ -108,7 +108,7 @@ const INFO = {
     fn:'eter', fg:'un éter (–O–)', p:{ eb:'−24 °C', f:'−141 °C', e:'gas' } },
   /* C5H10O */
   p2ona:{ chip:'pentan-2-ona', nom:'pentan-2-ona', com:'cetona', semi:['CH3',0,'–','CH2',1,'–','CH2',2,'–','C',3,'O',5,'–','CH3',4], foco:[3,5],
-    fn:'cetona', fg:'una cetona (–CO–, en medio)', esq:'l', grp:'el C=O', pos:'en el <b>C2</b>', p:{ eb:'102 °C', f:'−78 °C', e:'líquido' } },
+    fn:'cetona', fg:'una cetona (–CO–, en medio)', esq:'l', grp:'el C=O', pos:'en el <b>C2</b>', p:{ eb:'102 °C', f:'−77 °C', e:'líquido' } },
   p3ona:{ chip:'pentan-3-ona', nom:'pentan-3-ona', com:'cetona', semi:['CH3',0,'–','CH2',1,'–','C',2,'O',3,'–','CH2',4,'–','CH3',5], foco:[2,3],
     fn:'cetona', fg:'una cetona (–CO–, en medio)', esq:'l', grp:'el C=O', pos:'en el <b>C3</b>', p:{ eb:'102 °C', f:'−39 °C', e:'líquido' } },
   pnal: { chip:'pentanal', nom:'pentanal', com:'aldehído', semi:['CH3',0,'–','CH2',1,'–','CH2',2,'–','CH2',3,'–','CH',4,'O',5], foco:[4,5],
