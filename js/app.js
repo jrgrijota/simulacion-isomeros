@@ -5,6 +5,20 @@ const COL = { C:['#c9d0d6','#858f99','#363d45'], H:['#ffffff','#e9edf1','#8f9ba6
 const RB = { C:.40, H:.25, O:.38, N:.39, Cl:.50, Br:.56, F:.36 }, RV = { C:1.7, H:1.1, O:1.52, N:1.55, Cl:1.75, Br:1.85, F:1.47 };
 const NOMEL = { C:'carbono', H:'hidrógeno', O:'oxígeno', N:'nitrógeno', Cl:'cloro', Br:'bromo', F:'flúor' };
 const H_DEF = [264, 44, 140, 92];
+/* Idioma: textos con TR() (js/i18n.js); el catálogo se traduce una vez al cargar */
+const TR = (t, v) => window.i18n ? i18n.t(t, v) : t, LANG = window.i18n ? i18n.lang : 'es';
+const numL = t => LANG === 'en' ? String(t).replace(/(\d),(\d)/g, '$1.$2') : t;
+FAM.forEach(f => f.parcial = /de sus/.test(f.guia));
+if (LANG !== 'es') {
+  Object.values(INFO).forEach(I => { ['chip', 'nom', 'com', 'cad', 'fg', 'sub', 'grp', 'pos'].forEach(c => { if (I[c]) I[c] = TR(I[c]); }); Object.keys(I.p).forEach(c => I.p[c] = numL(TR(I.p[c]))); });
+  Object.keys(FILAS).forEach(c => FILAS[c] = TR(FILAS[c]));
+  FAM.forEach(f => { f.guia = TR(f.guia); if (f.corto) f.corto = TR(f.corto); f.M = numL(f.M); });
+  GRUPOS.forEach(g => { g[0] = TR(g[0]); g[1].forEach(x => x[1] = TR(x[1])); });
+  Object.values(TIPO).forEach(x => { x.t = TR(x.t); x.chip = TR(x.chip); x.n = x.n.map(n => TR(n)); });
+  Object.values(PAR).forEach(x => x[1] = TR(x[1]));
+  Object.keys(FNX).forEach(c => FNX[c] = TR(FNX[c]));
+  RETO.forEach(r => r.m = TR(r.m)); RESP.forEach(x => x[1] = TR(x[1]));
+}
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const q = new URLSearchParams(location.search);
@@ -34,17 +48,17 @@ let R = { A: VISTA0(), B: VISTA0() };
 const enReto = () => S.modo === 'reto', resuelto = () => !enReto() || S.q.resp[S.q.i] !== null;
 function tipoPar() {
   const a = S.a, b = S.b, A = INFO[a], B = INFO[b];
-  if (a === b) return ['misma', MISMA];
+  if (a === b) return ['misma', TR(MISMA)];
   if (famDe(a) !== famDe(b)) return ['no', ''];
   const p = PAR[a + '|' + b] || PAR[b + '|' + a]; if (p) return p;
   if (A.fn !== B.fn) {
-    if ([A.fn, B.fn].sort().join() === 'alqueno,ciclo') return ['cadena', 'Los mismos átomos, unidos de otra forma: una <b>cadena abierta</b> con un doble enlace frente a un <b>anillo</b> con todos los enlaces sencillos. Algunos libros la llaman también isomería de función (alqueno y cicloalcano).', 'Isomería plana · abierta y cerrada'];
+    if ([A.fn, B.fn].sort().join() === 'alqueno,ciclo') return ['cadena', TR('Los mismos átomos, unidos de otra forma: una <b>cadena abierta</b> con un doble enlace frente a un <b>anillo</b> con todos los enlaces sencillos. Algunos libros la llaman también isomería de función (alqueno y cicloalcano).'), TR('Isomería plana · abierta y cerrada')];
     const x = FNX[[A.fn, B.fn].sort().join('|')];
-    return ['funcion', `Los mismos átomos forman <b>grupos funcionales distintos</b>: ${A.fg} y ${B.fg}.${x ? ' ' + x : ''}`];
+    return ['funcion', TR('Los mismos átomos forman <b>grupos funcionales distintos</b>: {a} y {b}.', { a: A.fg, b: B.fg }) + (x ? ' ' + x : '')];
   }
-  if (A.sub && B.sub && A.sub !== B.sub) return ['estruct', `El mismo grupo funcional, repartido de otra forma: <b>${A.sub}</b> frente a <b>${B.sub}</b>. Los libros no coinciden en el apellido (de posición, de función o «metámeros»); lo seguro es que es isomería plana o estructural.`];
-  if (A.esq !== B.esq) return ['cadena', `Los mismos átomos, unidos de otra forma: ${A.cad} frente a ${B.cad}. Cambia el <b>esqueleto de carbonos</b>, y con él las propiedades.`];
-  return ['posicion', `Mismo esqueleto y mismo grupo, <b>${A.grp}</b>, en distinto lugar: ${A.pos} en A y ${B.pos} en B.`];
+  if (A.sub && B.sub && A.sub !== B.sub) return ['estruct', TR('El mismo grupo funcional, repartido de otra forma: <b>{a}</b> frente a <b>{b}</b>. Los libros no coinciden en el apellido (de posición, de función o «metámeros»); lo seguro es que es isomería plana o estructural.', { a: A.sub, b: B.sub })];
+  if (A.esq !== B.esq) return ['cadena', TR('Los mismos átomos, unidos de otra forma: {a} frente a {b}. Cambia el <b>esqueleto de carbonos</b>, y con él las propiedades.', { a: A.cad, b: B.cad })];
+  return ['posicion', TR('Mismo esqueleto y mismo grupo, <b>{g}</b>, en distinto lugar: {a} en A y {b} en B.', { g: A.grp, a: A.pos, b: B.pos })];
 }
 const esOptica = () => tipoPar()[0] === 'optica';
 function syncB() { if (S.lock) R.B = esOptica() ? mm(ESP, mm(R.A, ESP)) : R.A; }
@@ -102,7 +116,7 @@ const EN = { H:2.20, C:2.55, N:3.04, O:3.44, F:3.98, Cl:3.16, Br:2.96 };
 const _pol = {};
 function polares(k) { if (_pol[k]) return _pol[k]; const m = MOL[k];
   return _pol[k] = m.b.filter(([a, b]) => Math.abs(EN[m.el[a]] - EN[m.el[b]]) >= .4).map(([a, b]) => EN[m.el[a]] < EN[m.el[b]] ? [a, b] : [b, a]); }
-const fmtD = v => v.toFixed(v >= 1 || v === 0 ? 1 : 2).replace('.', ',').replace(/,0$/, '') + ' D';
+const fmtD = v => numL(v.toFixed(v >= 1 || v === 0 ? 1 : 2).replace('.', ',')).replace(/,0$/, '') + ' D';
 const muTxt = k => MU[k] == null ? '≈ ' + (MOL[k].mu < .1 ? '0 D' : fmtD(MOL[k].mu)) : MU[k] === 0 ? '0 D' : fmtD(MU[k]);
 const RGBC = { C:[150,160,170], H:[244,246,248], O:[240,78,56], N:[74,116,236], Cl:[66,200,100], Br:[186,82,48], F:[58,208,196] };
 /* Modelo compacto: esferas con búfer de profundidad, para que se corten entre sí como cuerpos reales. at: [x, y, z, r, [r,g,b]] en píxeles */
@@ -211,33 +225,34 @@ function dibujaTodo() { dibuja('A'); dibuja('B'); }
 /* ---------- ventanas A y B ---------- */
 const AVISO_SUP = { optica:['No se superponen','dos sustituyentes del C* quedan cambiados'], cistrans:['No se superponen','habría que romper el doble enlace y volver a formarlo'],
   misma:['Se superponen átomo a átomo','es la misma molécula'], no:['No se superponen','ni siquiera tienen los mismos átomos'] };
-function avisoSup() { const t = tipoPar()[0]; if (enReto() && !resuelto()) return ['B en transparente sobre A', 'gira el modelo y compara átomo a átomo'];
-  if (t === 'misma' && S.base.B) return ['Se superponen átomo a átomo', 'al deshacer el giro del enlace: es la misma molécula'];
-  return AVISO_SUP[t] || ['No se superponen', 'los átomos están unidos de otra forma']; }
+function avisoSup() { const t = tipoPar()[0]; let r; if (enReto() && !resuelto()) r = ['B en transparente sobre A', 'gira el modelo y compara átomo a átomo'];
+  else if (t === 'misma' && S.base.B) r = ['Se superponen átomo a átomo', 'al deshacer el giro del enlace: es la misma molécula'];
+  else r = AVISO_SUP[t] || ['No se superponen', 'los átomos están unidos de otra forma'];
+  return [TR(r[0]), TR(r[1]), r[0]]; }
 function ventana(w) {
   const k = w === 'A' ? S.a : S.b, I = INFO[k], m = MOL[k], f = FAM[S.fam], av = S.aviso[w], sup = S.sup && w === 'A', oculto = enReto() && !resuelto();
   const ej = ejeSel(w), eje = ej ? m.el[ej.a] + (ej.gira ? '–' : '=') + m.el[ej.b] : '', varios = ejes(k).length > 1;
-  const amp = fila => `<button class="amp" data-amp="${fila}" aria-label="Ampliar" title="Ampliar">⤢</button>`;
+  const amp = fila => `<button class="amp" data-amp="${fila}" aria-label="${TR('Ampliar')}" title="${TR('Ampliar')}">⤢</button>`;
   const avs = sup ? avisoSup() : av;
   $('#v' + w).innerHTML = `
-   <div class="vcab"><div class="f1"><span class="letra">${w}</span>${enReto() ? `<span class="quien">Molécula ${w}</span>`
-     : `<div class="seg" role="group" aria-label="Isómero de la ventana ${w}">${f.mols.map(x => `<button data-m="${x}" aria-pressed="${x === k}">${INFO[x].chip}</button>`).join('')}</div>`}</div>
+   <div class="vcab"><div class="f1"><span class="letra">${w}</span>${enReto() ? `<span class="quien">${TR('Molécula {w}', { w })}</span>`
+     : `<div class="seg" role="group" aria-label="${TR('Isómero de la ventana {w}', { w })}">${f.mols.map(x => `<button data-m="${x}" aria-pressed="${x === k}">${INFO[x].chip}</button>`).join('')}</div>`}</div>
     <div class="nom">${oculto ? '<span class="inc">¿?</span>' : I.nom + (I.com ? `<small>${I.com}</small>` : '')}</div></div>
-   <div class="fila v3"><span class="et">Modelo 3D</span><canvas id="c${w}" tabindex="0" role="img" aria-label="Modelo 3D${oculto ? '' : ' de ' + I.nom}. Arrastra o usa las flechas para girarlo."></canvas>
-    <span class="geo">Geometría calculada · conformación más estable</span>
-    ${avs ? '' : `<span class="nota">Arrastra para girar${varios ? '<br>Toca el enlace a girar' : ''}</span>`}
-    ${avs ? `<div class="aviso ${sup && avs[0][0] === 'S' ? 'bien' : ''}" role="status"><b>${avs[0]}</b><span>${avs[1]}</span></div>` : ''}
-    ${eje && !sup ? `<div class="girs">${varios ? `<button class="gir otro" data-otro="${w}" aria-label="Elegir otro enlace" title="Elegir otro enlace">↻</button>` : ''}<button class="gir" data-gir="${w}" title="Gira el enlace marcado en el modelo"><i class="mk"></i>Girar <span class="la">el enlace </span>${eje}</button></div>` : ''}</div>
-   <div class="fila semi"><span class="et">Semidesarrollada</span><div class="hueco" data-fila="semi"></div>${amp('semi')}</div>
-   <div class="fila des"><span class="et">Desarrollada</span><div class="hueco" data-fila="des"></div>${amp('des')}</div>
-   <div class="fila esq"><span class="et">Esquemática</span><div class="hueco" data-fila="esq"></div>${amp('esq')}</div>`;
+   <div class="fila v3"><span class="et">${TR('Modelo 3D')}</span><canvas id="c${w}" tabindex="0" role="img" aria-label="${oculto ? TR('Modelo 3D') : TR('Modelo 3D de {n}', { n: I.nom })}. ${TR('Arrastra o usa las flechas para girarlo.')}"></canvas>
+    <span class="geo">${TR('Geometría calculada · conformación más estable')}</span>
+    ${avs ? '' : `<span class="nota">${TR('Arrastra para girar')}${varios ? '<br>' + TR('Toca el enlace a girar') : ''}</span>`}
+    ${avs ? `<div class="aviso ${sup && (avs[2] || '')[0] === 'S' ? 'bien' : ''}" role="status"><b>${avs[0]}</b><span>${avs[1]}</span></div>` : ''}
+    ${eje && !sup ? `<div class="girs">${varios ? `<button class="gir otro" data-otro="${w}" aria-label="${TR('Elegir otro enlace')}" title="${TR('Elegir otro enlace')}">↻</button>` : ''}<button class="gir" data-gir="${w}" title="${TR('Gira el enlace marcado en el modelo')}"><i class="mk"></i>${TR('Girar <span class="la">el enlace </span>{e}', { e: eje })}</button></div>` : ''}</div>
+   <div class="fila semi"><span class="et">${TR('Semidesarrollada')}</span><div class="hueco" data-fila="semi"></div>${amp('semi')}</div>
+   <div class="fila des"><span class="et">${TR('Desarrollada')}</span><div class="hueco" data-fila="des"></div>${amp('des')}</div>
+   <div class="fila esq"><span class="et">${TR('Esquemática')}</span><div class="hueco" data-fila="esq"></div>${amp('esq')}</div>`;
   const v = $('#v' + w);
   v.querySelectorAll('.hueco').forEach(h => { const fila = h.dataset.fila;
     if (fila === 'semi' && I.semi) h.classList.add('htx'), h.innerHTML = `<span class="stx">${semiHTML(k, S.esp[w] && RETO[S.q.i].sb)}</span>`;
     else h.innerHTML = dibujoFila(fila, k, h.clientWidth, h.clientHeight, S.esp[w]); });
   const pon = x => { S[w === 'A' ? 'a' : 'b'] = x; limpia(); todo(); };
   const sg = v.querySelector('.vcab .seg');   // si los nombres no caben en una fila, se cambia a una lista desplegable
-  if (sg && sg.scrollWidth > sg.parentElement.clientWidth - (movil() ? 30 : 38)) { const sel = document.createElement('select'); sel.className = 'sel'; sel.setAttribute('aria-label', 'Isómero de la ventana ' + w);
+  if (sg && sg.scrollWidth > sg.parentElement.clientWidth - (movil() ? 30 : 38)) { const sel = document.createElement('select'); sel.className = 'sel'; sel.setAttribute('aria-label', TR('Isómero de la ventana {w}', { w }));
     sel.innerHTML = f.mols.map(x => `<option value="${x}" ${x === k ? 'selected' : ''}>${INFO[x].chip}</option>`).join(''); sel.onchange = () => pon(sel.value); sg.replaceWith(sel); }
   v.querySelectorAll('[data-m]').forEach(b => b.onclick = () => pon(b.dataset.m));
   const stx = v.querySelector('.semi .stx'); if (stx) { let fs = movil() ? 13 : 22; const hw = stx.parentElement.clientWidth; while (stx.offsetWidth > hw && fs > (movil() ? 12 : 16)) { fs -= .5; stx.style.fontSize = fs + 'px'; } }
@@ -276,7 +291,7 @@ function resalta(w, g) { if (S.hi[w] === g) return; S.hi[w] = g; pinta(w); dibuj
 let animando = {};
 function girar(w) { const k = w === 'A' ? S.a : S.b, m = ejeSel(w), t0 = performance.now(), id = animando[w] = Math.random(); S.ejeOn[w] = 1;
   const lento = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const fin = (a, b) => { S.tors[w] = 0; S.ejeOn[w] = m.gira && S.eje[w] == null ? 0 : 1; S.aviso[w] = [a, b]; ventana(w); dibuja(w); };
+  const fin = (a, b) => { a = TR(a); b = TR(b); S.tors[w] = 0; S.ejeOn[w] = m.gira && S.eje[w] == null ? 0 : 1; S.aviso[w] = [a, b]; ventana(w); dibuja(w); };
   const paso = t => { if (animando[w] !== id || !$('#c' + w)) return; const x = (t - t0)/1000;
     if (m.gira) { if (lento || x >= 2.6) return fin('Sigue siendo la misma molécula', 'girar un enlace sencillo no crea un isómero'); S.tors[w] = (x/2.6) * 2*Math.PI; }
     else { if (lento || x >= 1.5) return fin('El doble enlace no gira', 'habría que romperlo'); S.tors[w] = .24*Math.sin(x*16)*Math.exp(-x*2.2); }
@@ -285,11 +300,11 @@ function girar(w) { const k = w === 'A' ? S.a : S.b, m = ejeSel(w), t0 = perform
 
 /* ---------- columna central ---------- */
 function centro() { const [tp] = tipoPar(), T = TIPO[tp], ok = resuelto(), fa = FAM[famDe(S.a)];
-  const n0 = tp === 'misma' && enReto() ? 'la misma, en otra postura' : T.n[0];
-  const ins = (i, extra = '') => `<div>${ok ? `<span class="ins ${T.b[i] ? 'di' : 'ig'}" title="${T.b[i] ? 'Distinta' : 'Igual'}">${T.b[i] ? '≠' : '='}</span><small>${i ? T.n[i] : n0}</small>` : '<span class="ins inc">?</span>'}${extra}</div>`;
-  $('#mid').innerHTML = (ok ? (tp === 'no' ? `<div><span class="ins di">≠</span><small>distinta fórmula</small></div>` : `<div class="cf"><b class="fmol" title="Fórmula molecular: la misma en A y en B">${sub(fa.lab)}</b><span class="ins ig mini">=</span></div>`) : '<div><span class="ins inc">?</span><small>fórmula</small></div>')
-    + ins(0, `<button class="btn cand ${S.lock ? 'on' : ''}" id="lock" aria-pressed="${S.lock}" aria-label="Girar las dos a la vez" title="Girar las dos a la vez">⇄</button><small class="cs">${S.lock ? 'giran a la vez' : 'giran por separado'}</small>`)
-    + ins(1) + ins(2) + ins(3) + (tp === 'optica' && ok ? `<i class="espejo" id="esp" title="Espejo"></i>` : '');
+  const n0 = tp === 'misma' && enReto() ? TR('la misma, en otra postura') : T.n[0];
+  const ins = (i, extra = '') => `<div>${ok ? `<span class="ins ${T.b[i] ? 'di' : 'ig'}" title="${TR(T.b[i] ? 'Distinta' : 'Igual')}">${T.b[i] ? '≠' : '='}</span><small>${i ? T.n[i] : n0}</small>` : '<span class="ins inc">?</span>'}${extra}</div>`;
+  $('#mid').innerHTML = (ok ? (tp === 'no' ? `<div><span class="ins di">≠</span><small>${TR('distinta fórmula')}</small></div>` : `<div class="cf"><b class="fmol" title="${TR('Fórmula molecular: la misma en A y en B')}">${sub(fa.lab)}</b><span class="ins ig mini">=</span></div>`) : `<div><span class="ins inc">?</span><small>${TR('fórmula')}</small></div>`)
+    + ins(0, `<button class="btn cand ${S.lock ? 'on' : ''}" id="lock" aria-pressed="${S.lock}" aria-label="${TR('Girar las dos a la vez')}" title="${TR('Girar las dos a la vez')}">⇄</button><small class="cs">${TR(S.lock ? 'giran a la vez' : 'giran por separado')}</small>`)
+    + ins(1) + ins(2) + ins(3) + (tp === 'optica' && ok ? `<i class="espejo" id="esp" title="${TR('Espejo')}"></i>` : '');
   const fm = $('#mid .fmol'); if (fm) { let fs = 20; while (fm.offsetWidth > 88 && fs > 14) { fs -= .5; fm.style.fontSize = fs + 'px'; } }
   const e = $('#esp'); if (e) { const c = $('#mid').children[1]; e.style.top = c.offsetTop + 'px'; e.style.height = c.offsetHeight + 'px'; }
   $('#lock').onclick = () => { S.lock = !S.lock; syncB(); centro(); dibujaTodo(); };
@@ -297,33 +312,33 @@ function centro() { const [tp] = tipoPar(), T = TIPO[tp], ok = resuelto(), fa = 
 
 /* ---------- panel derecho ---------- */
 function tablaProp() { const fa = famDe(S.a), fb = famDe(S.b); if (fa !== fb) return ''; const f = FAM[fa], A = INFO[S.a], B = INFO[S.b];
-  return `<table><tr><th>Propiedades</th><th><i>A</i></th><th><i>B</i></th></tr><tr class="igual"><td>Masa molar</td><td>${f.M} g/mol</td><td>${f.M} g/mol</td></tr>${f.filas.filter(c => !(S.pol && c === 'mu')).map(c => `<tr class="${A.p[c] === B.p[c] ? 'igual' : 'dist'}"><td>${FILAS[c]}</td><td>${A.p[c] || '—'}</td><td>${B.p[c] || '—'}</td></tr>`).join('')}${S.pol ? filaMu() : ''}</table>`; }
-function filaMu() { const a = muTxt(S.a), b = muTxt(S.b); return `<tr class="${a === b ? 'igual' : 'dist'} fmu"><td>Momento dipolar</td><td>${a}</td><td>${b}</td></tr>`; }
+  return `<table><tr><th>${TR('Propiedades')}</th><th><i>A</i></th><th><i>B</i></th></tr><tr class="igual"><td>${TR('Masa molar')}</td><td>${f.M} g/mol</td><td>${f.M} g/mol</td></tr>${f.filas.filter(c => !(S.pol && c === 'mu')).map(c => `<tr class="${A.p[c] === B.p[c] ? 'igual' : 'dist'}"><td>${FILAS[c]}</td><td>${A.p[c] || '—'}</td><td>${B.p[c] || '—'}</td></tr>`).join('')}${S.pol ? filaMu() : ''}</table>`; }
+function filaMu() { const a = muTxt(S.a), b = muTxt(S.b); return `<tr class="${a === b ? 'igual' : 'dist'} fmu"><td>${TR('Momento dipolar')}</td><td>${a}</td><td>${b}</td></tr>`; }
 const conHidrogeno = k => MOL[k].b.some(([a, b]) => { const e = [MOL[k].el[a], MOL[k].el[b]].sort().join(); return e === 'H,O' || e === 'H,N'; });
-function notaPolar(msg = '') { const hb = (conHidrogeno(S.a) || conHidrogeno(S.b)) && !/hidrógeno/.test(msg), co = S.modelo === 'compacto', ca = MU[S.a] == null || MU[S.b] == null;
-  return `<p class="msg npol"><span class="fl">⟶</span> hacia δ− (la IUPAC, al revés)${co ? ' · <span class="gr"></span> δ− a δ+' : ''} · μ ${ca ? 'medido; ≈ calculado' : 'medido'}${hb ? '. Influyen los <b>puentes de H</b>' : ''}.</p>`; }
+function notaPolar(msg = '') { const hb = (conHidrogeno(S.a) || conHidrogeno(S.b)) && !msg.includes(TR('hidrógeno')), co = S.modelo === 'compacto', ca = MU[S.a] == null || MU[S.b] == null;
+  return `<p class="msg npol"><span class="fl">⟶</span> ${TR('hacia δ− (la IUPAC, al revés)')}${co ? ' · <span class="gr"></span> ' + TR('δ− a δ+') : ''} · μ ${TR(ca ? 'medido; ≈ calculado' : 'medido')}${hb ? '. ' + TR('Influyen los <b>puentes de H</b>') : ''}.</p>`; }
 function controles(conFoco) { const els = [...new Set([...MOL[S.a].el, ...MOL[S.b].el])];
   return `<div class="ctl"><div class="sep"></div>
-    <div class="l"><span>Modelo</span><div class="seg"><button data-mo="bolas" aria-pressed="${S.modelo === 'bolas'}">Bolas y varillas</button><button data-mo="compacto" aria-pressed="${S.modelo === 'compacto'}">Compacto</button></div></div>
-    ${conFoco ? `<div class="dos"><button class="btn chk ${S.foco ? 'on' : ''}" id="foco" aria-pressed="${S.foco}"><i>${S.foco ? '✓' : ''}</i> Resaltar la diferencia</button><button class="btn chk ${S.pol ? 'on' : ''}" id="pol" aria-pressed="${S.pol}"><i>${S.pol ? '✓' : ''}</i> Polaridad</button></div>` : ''}
-    <button class="btn chk ${S.sup ? 'on' : ''}" id="sup" aria-pressed="${S.sup}"><i>${S.sup ? '✓' : ''}</i> Superponer B sobre A</button>
-    <div class="ley" ${S.pol && S.modelo === 'compacto' ? 'hidden' : ''}><span class="lt">Átomos</span>${els.map(e => `<span title="${NOMEL[e]}"><i style="background:${COL[e][1]}"></i>${e}<span class="sr"> (${NOMEL[e]})</span></span>`).join('')}</div></div>`; }
+    <div class="l"><span>${TR('Modelo')}</span><div class="seg"><button data-mo="bolas" aria-pressed="${S.modelo === 'bolas'}">${TR('Bolas y varillas')}</button><button data-mo="compacto" aria-pressed="${S.modelo === 'compacto'}">${TR('Compacto')}</button></div></div>
+    ${conFoco ? `<div class="dos"><button class="btn chk ${S.foco ? 'on' : ''}" id="foco" aria-pressed="${S.foco}"><i>${S.foco ? '✓' : ''}</i> ${TR('Resaltar la diferencia')}</button><button class="btn chk ${S.pol ? 'on' : ''}" id="pol" aria-pressed="${S.pol}"><i>${S.pol ? '✓' : ''}</i> ${TR('Polaridad')}</button></div>` : ''}
+    <button class="btn chk ${S.sup ? 'on' : ''}" id="sup" aria-pressed="${S.sup}"><i>${S.sup ? '✓' : ''}</i> ${TR('Superponer B sobre A')}</button>
+    <div class="ley" ${S.pol && S.modelo === 'compacto' ? 'hidden' : ''}><span class="lt">${TR('Átomos')}</span>${els.map(e => `<span title="${TR(NOMEL[e])}"><i style="background:${COL[e][1]}"></i>${e}<span class="sr"> (${TR(NOMEL[e])})</span></span>`).join('')}</div></div>`; }
 function panel() { const [tp, msg, chip] = tipoPar(), T = TIPO[tp], P = $('#panel');
   P.classList.toggle('pol', S.pol && !enReto());
   if (enReto()) { const r = RETO[S.q.i], resp = S.q.resp[S.q.i], ok = resp === r.r;
-    P.innerHTML = `<p class="tit">Pareja ${S.q.i + 1} de ${RETO.length}</p><h2 class="tipo">¿Qué relación hay entre A y B?</h2>
-     ${resp === null ? '<p class="msg sua">Gira los modelos, compara las fórmulas fila a fila y, si dudas, superpón B sobre A.</p>' : ''}
-     <div class="ops" role="group" aria-label="Respuesta">${RESP.map(([c, t]) => `<button class="btn op ${resp !== null && c === r.r ? 'ok' : ''} ${resp === c && !ok ? 'mal' : ''}" data-r="${c}" ${resp !== null ? 'disabled' : ''}>${resp !== null && c === r.r ? '✓ ' : resp === c ? '✗ ' : ''}${t}</button>`).join('')}</div>
-     ${resp !== null ? `<p class="msg"><b>${ok ? 'Eso es.' : 'No exactamente.'}</b> ${r.m}</p>` : ''}
-     ${resp !== null && S.pol ? `<p class="msg npol">μ: A ${muTxt(S.a)} · B ${muTxt(S.b)}. <span class="fl">⟶</span> hacia δ−.</p>` : ''}
+    P.innerHTML = `<p class="tit">${TR('Pareja {i} de {n}', { i: S.q.i + 1, n: RETO.length })}</p><h2 class="tipo">${TR('¿Qué relación hay entre A y B?')}</h2>
+     ${resp === null ? `<p class="msg sua">${TR('Gira los modelos, compara las fórmulas fila a fila y, si dudas, superpón B sobre A.')}</p>` : ''}
+     <div class="ops" role="group" aria-label="${TR('Respuesta')}">${RESP.map(([c, t]) => `<button class="btn op ${resp !== null && c === r.r ? 'ok' : ''} ${resp === c && !ok ? 'mal' : ''}" data-r="${c}" ${resp !== null ? 'disabled' : ''}>${resp !== null && c === r.r ? '✓ ' : resp === c ? '✗ ' : ''}${t}</button>`).join('')}</div>
+     ${resp !== null ? `<p class="msg"><b>${TR(ok ? 'Eso es.' : 'No exactamente.')}</b> ${r.m}</p>` : ''}
+     ${resp !== null && S.pol ? `<p class="msg npol">μ: A ${muTxt(S.a)} · B ${muTxt(S.b)}. <span class="fl">⟶</span> ${TR('hacia δ−')}.</p>` : ''}
      ${controles(resp !== null)}
-     ${resp !== null ? `<button class="btn pri" id="sig">${S.q.i < RETO.length - 1 ? 'Siguiente pareja →' : 'Volver a la primera'}</button>` : ''}`;
+     ${resp !== null ? `<button class="btn pri" id="sig">${TR(S.q.i < RETO.length - 1 ? 'Siguiente pareja →' : 'Volver a la primera')}</button>` : ''}`;
     P.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { S.q.resp[S.q.i] = b.dataset.r; S.foco = !['misma', 'no'].includes(r.r); todo(); });
     if ($('#sig')) $('#sig').onclick = () => cargaReto((S.q.i + 1) % RETO.length);
   } else {
-    P.innerHTML = `<p class="tit">Comparación A · B</p><h2 class="tipo">${T.t}</h2><span class="chip ${tp === 'misma' ? 'amb' : ''}">${chip || T.chip}</span>
+    P.innerHTML = `<p class="tit">${TR('Comparación A · B')}</p><h2 class="tipo">${T.t}</h2><span class="chip ${tp === 'misma' ? 'amb' : ''}">${chip || T.chip}</span>
      <p class="msg">${msg}</p><div class="sep"></div>${tablaProp()}
-     ${tp === 'optica' && !S.pol ? `<p class="msg nota2">${NOTA_OPTICA}</p>` : ''}${S.pol ? notaPolar(msg) : ''}${controles(true)}`;
+     ${tp === 'optica' && !S.pol ? `<p class="msg nota2">${TR(NOTA_OPTICA)}</p>` : ''}${S.pol ? notaPolar(msg) : ''}${controles(true)}`;
   }
   P.querySelectorAll('[data-mo]').forEach(b => b.onclick = () => { S.modelo = b.dataset.mo; todo(); });
   if ($('#foco')) $('#foco').onclick = () => { S.foco = !S.foco; todo(); };
@@ -335,14 +350,14 @@ function panel() { const [tp, msg, chip] = tipoPar(), T = TIPO[tp], P = $('#pane
 const etFam = f => sub(f.lab) + (f.corto ? ` · ${f.corto}` : '');
 function barra() { const f = FAM[S.fam], B = $('#barra');
   if (enReto()) {
-    B.innerHTML = `<span class="fm">Pareja</span><div class="seg pts" role="group" aria-label="Pareja">${RETO.map((r, i) => { const x = S.q.resp[i]; return `<button data-q="${i}" aria-pressed="${i === S.q.i}" class="${x === null ? '' : x === r.r ? 'ok' : 'mal'}" aria-label="Pareja ${i + 1}${x === null ? '' : x === r.r ? ', acertada' : ', fallada'}">${i + 1}</button>`; }).join('')}</div>
-     <span class="guia">Sin puntos ni cronómetro: es para pensar, discutir en clase y comprobar con los modelos.</span>`;
+    B.innerHTML = `<span class="fm">${TR('Pareja')}</span><div class="seg pts" role="group" aria-label="${TR('Pareja')}">${RETO.map((r, i) => { const x = S.q.resp[i]; return `<button data-q="${i}" aria-pressed="${i === S.q.i}" class="${x === null ? '' : x === r.r ? 'ok' : 'mal'}" aria-label="${TR('Pareja {n}', { n: i + 1 })}${x === null ? '' : TR(x === r.r ? ', acertada' : ', fallada')}">${i + 1}</button>`; }).join('')}</div>
+     <span class="guia">${TR('Sin puntos ni cronómetro: es para pensar, discutir en clase y comprobar con los modelos.')}</span>`;
     B.querySelectorAll('[data-q]').forEach(b => b.onclick = () => cargaReto(+b.dataset.q));
   } else {
     const tp = tipoPar()[0];
-    B.innerHTML = `<span class="fm">Fórmula molecular</span><div class="seg fams" id="fam" role="group" aria-label="Fórmula molecular">${S.vis.map(i => `<button data-f="${i}" aria-pressed="${i === S.fam}">${etFam(FAM[i])}</button>`).join('')}</div>
-     <button class="btn" id="mas" aria-haspopup="true" aria-expanded="false">Más familias ▾</button><button class="btn" id="gal">Ver toda la familia</button>
-     ${S.proy && !movil() ? `<button class="btn ${S.panelOn ? 'on' : ''}" id="expl" aria-pressed="${S.panelOn}">Explicación</button>` : ''}
+    B.innerHTML = `<span class="fm">${TR('Fórmula molecular')}</span><div class="seg fams" id="fam" role="group" aria-label="${TR('Fórmula molecular')}">${S.vis.map(i => `<button data-f="${i}" aria-pressed="${i === S.fam}">${etFam(FAM[i])}</button>`).join('')}</div>
+     <button class="btn" id="mas" aria-haspopup="true" aria-expanded="false">${TR('Más familias ▾')}</button><button class="btn" id="gal">${TR('Ver toda la familia')}</button>
+     ${S.proy && !movil() ? `<button class="btn ${S.panelOn ? 'on' : ''}" id="expl" aria-pressed="${S.panelOn}">${TR('Explicación')}</button>` : ''}
      <span class="guia">${movil() || S.proy ? `<b>${TIPO[tp].t}</b> · ${TIPO[tp].chip.toLowerCase()}` : f.guia}</span>`;
     B.querySelectorAll('[data-f]').forEach(b => b.onclick = () => eligeFam(+b.dataset.f));
     $('#mas').onclick = e => { e.stopPropagation(); menuFam(); };
@@ -369,9 +384,9 @@ function ponModo(m) { S.modo = m; limpia();
 /* ---------- diálogos ---------- */
 function abre(d) { const z = movil() ? 1 : Math.max(1, window.__esc || 1); d.style.zoom = z; d.style.setProperty('--z', z); d.tabIndex = -1; d.showModal(); d.focus(); }
 function galeria() { const f = FAM[S.fam], D = $('#dlg-gal');
-  $('#gal-tit').innerHTML = `Toda la familia ${sub(f.lab)} <small>${f.mols.length} ${f.mols.length === FAM[S.fam].mols.length && /de sus/.test(f.guia) ? 'de sus isómeros' : 'isómeros'} · ${f.M} g/mol</small>`;
+  $('#gal-tit').innerHTML = `${TR('Toda la familia {f}', { f: sub(f.lab) })} <small>${TR(f.parcial ? '{n} de sus isómeros' : '{n} isómeros', { n: f.mols.length })} · ${f.M} g/mol</small>`;
   $('#gal-c').innerHTML = f.mols.map(k => `<article class="tar"><canvas data-k="${k}"></canvas><h3>${INFO[k].nom}</h3><p>${INFO[k].com || '&nbsp;'}</p>${INFO[k].semi ? `<div class="gsemi"><span class="stx">${semiHTML(k)}</span></div>` : ''}<div class="gesq" data-k="${k}"></div>
-    <div class="gb"><button class="btn ${S.a === k ? 'on' : ''}" data-pa="${k}"><span class="la">Poner en A</span><span class="co">En A</span></button><button class="btn ${S.b === k ? 'on' : ''}" data-pb="${k}"><span class="la">Poner en B</span><span class="co">En B</span></button></div></article>`).join('');
+    <div class="gb"><button class="btn ${S.a === k ? 'on' : ''}" data-pa="${k}"><span class="la">${TR('Poner en A')}</span><span class="co">${TR('En A')}</span></button><button class="btn ${S.b === k ? 'on' : ''}" data-pb="${k}"><span class="la">${TR('Poner en B')}</span><span class="co">${TR('En B')}</span></button></div></article>`).join('');
   D.classList.toggle('pocas', f.mols.length <= 3); abre(D);
   D.querySelectorAll('canvas').forEach(cv => pinta3D(cv, [{ k: cv.dataset.k, P: MOL[cv.dataset.k].p.map(p => mv(R.A, p)), alfa: 1 }], { modelo: S.modelo, rmax: radioMax(f.mols) }));
   D.querySelectorAll('.gesq').forEach(h => h.innerHTML = dibujoFila('esq', h.dataset.k, h.clientWidth, h.clientHeight, false, true));
@@ -379,8 +394,8 @@ function galeria() { const f = FAM[S.fam], D = $('#dlg-gal');
   D.querySelectorAll('[data-pb]').forEach(b => b.onclick = () => { S.b = b.dataset.pb; limpia(); D.close(); todo(); });
 }
 const NFILA = { semi: 'Fórmula semidesarrollada', des: 'Fórmula desarrollada', esq: 'Fórmula esquemática' };
-function ampliar(fila) { const D = $('#dlg-amp'), oc = enReto() && !resuelto(); $('#amp-tit').textContent = NFILA[fila];
-  $('#amp-c').innerHTML = ['A', 'B'].map(w => { const k = w === 'A' ? S.a : S.b; return `<div class="ac"><p><span class="letra">${w}</span> ${oc ? 'Molécula ' + w : INFO[k].nom}</p><div class="ah" data-w="${w}"></div></div>`; }).join('');
+function ampliar(fila) { const D = $('#dlg-amp'), oc = enReto() && !resuelto(); $('#amp-tit').textContent = TR(NFILA[fila]);
+  $('#amp-c').innerHTML = ['A', 'B'].map(w => { const k = w === 'A' ? S.a : S.b; return `<div class="ac"><p><span class="letra">${w}</span> ${oc ? TR('Molécula {w}', { w }) : INFO[k].nom}</p><div class="ah" data-w="${w}"></div></div>`; }).join('');
   abre(D);
   D.querySelectorAll('.ah').forEach(h => { const w = h.dataset.w, k = w === 'A' ? S.a : S.b;
     if (fila === 'semi' && INFO[k].semi) h.innerHTML = `<span class="stx">${semiHTML(k, S.esp[w] && RETO[S.q.i].sb)}</span>`;
@@ -390,7 +405,7 @@ function tostada(t) { const e = $('#tostada'); e.textContent = t; e.hidden = fal
 function enlace() { const u = new URL(location.href.split('?')[0].split('#')[0]);
   if (enReto()) u.searchParams.set('modo', 'reto'); else { u.searchParams.set('f', FAM[S.fam].id); u.searchParams.set('a', S.a); u.searchParams.set('b', S.b); if (S.eje.A != null) u.searchParams.set('ea', S.eje.A); if (S.eje.B != null) u.searchParams.set('eb', S.eje.B); }
   if (S.modelo === 'compacto') u.searchParams.set('modelo', 'compacto'); if (S.foco && !enReto()) u.searchParams.set('dif', '1'); if (S.pol && !enReto()) u.searchParams.set('pol', '1'); if (S.sup && !enReto()) u.searchParams.set('sup', '1');
-  const ok = () => tostada('Enlace copiado: abre el visor tal como lo ves ahora'), no = () => tostada(u.href);
+  const ok = () => tostada(TR('Enlace copiado: abre el visor tal como lo ves ahora')), no = () => tostada(u.href);
   try { navigator.clipboard.writeText(u.href).then(ok, no); } catch (e) { no(); } }
 function proyeccion() { S.proy = !S.proy; S.panelOn = false; document.body.classList.toggle('proy', S.proy);
   try { if (S.proy && !document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {}); else if (!S.proy && document.fullscreenElement) document.exitFullscreen(); } catch (e) {}
@@ -401,7 +416,7 @@ function todo() { ajusta(); const h = altos(), st = document.body.style;
   if (!movil()) ['--h3', '--hs', '--hd', '--hq'].forEach((v, i) => st.setProperty(v, h[i] + 'px')); else { ['--h3', '--hs', '--hd', '--hq'].forEach(v => st.removeProperty(v)); document.body.classList.toggle('con-anillo', h[1] > 60); }
   document.body.classList.toggle('reto', enReto()); document.body.classList.toggle('bajo', h[0] < 215); document.body.classList.toggle('panel-on', S.panelOn);
   $$('#modo button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.modo === S.modo)));
-  $('#b-proy').textContent = S.proy ? 'Salir de proyección' : 'Modo proyección'; $('#b-proy').classList.toggle('on', S.proy);
+  $('#b-proy').textContent = TR(S.proy ? 'Salir de proyección' : 'Modo proyección'); $('#b-proy').classList.toggle('on', S.proy);
   barra(); syncB(); ventana('A'); ventana('B'); centro(); panel(); ajusta(); centro(); dibujaTodo(); }
 function ajusta() { const e = $('#esc'), mov = innerWidth <= 760; document.body.classList.toggle('movil', mov);
   if (mov) { e.style.transform = ''; e.style.left = ''; window.__esc = 1; return; }
