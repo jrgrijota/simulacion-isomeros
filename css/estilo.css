@@ -37,7 +37,7 @@ sub,sup{font-size:.72em;line-height:0}
 .fila .et{font-size:15px;position:absolute;left:9px;top:5px;color:var(--mut);pointer-events:none;z-index:2;font-weight:550}
 .v3{background:radial-gradient(90% 90% at 50% 42%,#17293a,#0b141d 78%);border-color:#0b141d}
 .v3 .et{color:#c9d6e0}
-.v3 canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.v3 canvas{width:100%;height:100%;display:block;touch-action:none;cursor:pointer}
 .v3 .gir{position:absolute;right:8px;bottom:8px;height:32px;padding:0 11px;border-radius:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:550}
 .v3 .nota{position:absolute;left:9px;bottom:7px;color:#aebccb;pointer-events:none;line-height:1.15}
 .hueco{position:absolute;inset:0}
@@ -106,7 +106,7 @@ a.marca{color:inherit;text-decoration:none}
 .sello-aqui{position:relative;display:inline-flex;align-items:center;height:34px;margin-left:6px}
 .sello-aqui .sc-sello{position:static;font-size:15px;opacity:1}
 .sello-aqui .sc-sello svg{width:17px;height:17px}
-.v3 canvas.ag{cursor:grabbing}
+.v3 canvas.ag{cursor:pointer}
 .v3 canvas:focus-visible{outline-offset:-3px}
 .quien{font-weight:650;color:var(--mut)}
 .inc{color:var(--mut)}.ins.inc{background:#fff;border:1.5px dashed #9fb0bd;color:var(--mut)}
