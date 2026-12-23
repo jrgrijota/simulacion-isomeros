@@ -424,7 +424,7 @@ function todo() { ajusta(); const h = altos(), st = document.body.style;
   $$('#modo button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.modo === S.modo)));
   $('#b-proy').textContent = TR(S.proy ? 'Salir de proyección' : 'Modo proyección'); $('#b-proy').classList.toggle('on', S.proy);
   barra(); syncB(); ventana('A'); ventana('B'); centro(); panel(); ajusta(); centro(); dibujaTodo(); }
-function ajusta() { const e = $('#esc'), mov = innerWidth <= 760; document.body.classList.toggle('movil', mov);
+function ajusta() { const e = $('#esc'), mov = innerWidth <= 760 || (innerHeight <= 560 && innerWidth > innerHeight); document.body.classList.toggle('movil', mov);
   if (mov) { e.style.transform = ''; e.style.left = ''; window.__esc = 1; return; }
   const k = Math.min(innerWidth/1330, innerHeight/e.offsetHeight); window.__esc = k; e.style.transform = `scale(${k})`; e.style.left = Math.max(0, (innerWidth - 1330*k)/2) + 'px'; }
 let tr = null;
