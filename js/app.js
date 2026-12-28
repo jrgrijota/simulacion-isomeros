@@ -5,7 +5,7 @@ const COL = { C:['#c9d0d6','#858f99','#363d45'], H:['#ffffff','#e9edf1','#8f9ba6
 const RB = { C:.40, H:.25, O:.38, N:.39, Cl:.50, Br:.56, F:.36 }, RV = { C:1.7, H:1.1, O:1.52, N:1.55, Cl:1.75, Br:1.85, F:1.47 };
 const NOMEL = { C:'carbono', H:'hidrógeno', O:'oxígeno', N:'nitrógeno', Cl:'cloro', Br:'bromo', F:'flúor' };
 const H_DEF = [264, 44, 140, 92];
-/* Idioma: textos con TR() (js/i18n.js); el catálogo se traduce una vez al cargar */
+/* Idioma: textos con TR() (almacén común, i18n.js); el catálogo se traduce una vez al cargar */
 const TR = (t, v) => window.i18n ? i18n.t(t, v) : t, LANG = window.i18n ? i18n.lang : 'es';
 const numL = t => LANG === 'en' ? String(t).replace(/(\d),(\d)/g, '$1.$2') : t;
 FAM.forEach(f => f.parcial = /de sus/.test(f.guia));
